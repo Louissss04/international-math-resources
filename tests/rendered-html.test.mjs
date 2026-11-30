@@ -3,6 +3,41 @@ import test from "node:test";
 
 const staleDemoCopy = /codex-preview|Your site is taking shape|这是一个演示型规则引擎|正式版本可接入/i;
 
+test("SSP distinguishes its future 2027 opening and required international English scores from 2026 history", async () => {
+  const html = await renderHtml("/summer/ssp");
+  const text = visibleText(html);
+  for (const pattern of [
+    /2027-01-04 10:00/,
+    /America\/New_York/,
+    /applications are not open yet/,
+    /deadlines will be announced in early December 2026/,
+    /full 2027 fee in December/,
+    /International applicants must include English-proficiency test scores/,
+    /do not specify accepted tests, minimum scores or exemptions/,
+    /PSAT, ACT\/SAT and AP scores are not collected or considered/,
+    /English-medium schooling is not assumed to grant an exemption/,
+    /international if they attend school outside the U\.S\. or are not U\.S\. citizens\/permanent residents/,
+    /approximately US\$140,000 or less/,
+    /does not guarantee a free place for a Chinese family/,
+    /aid deadlines are communicated at admission/,
+    /not an accompanying parent's travel/,
+    /2026-01-29/,
+    /2026-02-19/,
+    /US\$11,800 applies only to 2026/,
+    /2026 Cost and Aid — Historical/,
+    /2026 evaluation study and random assignment remain historical only/,
+    /AI permission is not inferred/,
+    /does not establish that synthetic chemistry replaces cell biology in 2027/,
+  ]) assert.match(text, pattern);
+  for (const id of ["application-2027", "cost-aid-2027", "china-path-2027", "ssp-verification-history"]) {
+    assert.ok(html.includes(`id="${id}"`), `SSP is missing its ${id} scope`);
+  }
+  for (const suffix of ["application/", "fees-financial-aid/", "getting-started/", "faqs/"]) {
+    assert.ok(html.includes(`href="https://ssp.org/${suffix}"`));
+  }
+  assert.doesNotMatch(text, /2027 application is now open|2027 applications are now open/i);
+});
+
 test("AP Calculus AB identifies listed 2026 scoring materials without widening verification to BC or 2027", async () => {
   const html = await renderHtml("/courses/ap-calculus-ab");
   const scope = html.match(/<section\b[^>]*id="ap-calculus-ab-materials-2026-update"[^>]*>[\s\S]*?<\/section>/)?.[0];

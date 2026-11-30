@@ -7,6 +7,74 @@ import { fileURLToPath } from "node:url";
 const testDirectory = path.dirname(fileURLToPath(import.meta.url));
 const outputDirectory = path.resolve(testDirectory, "../outputs/mathpath-static");
 
+test("static SSP preserves the 2027 future-opening, international-aid and unpublished-field boundaries", async () => {
+  const data = await loadStaticData();
+  const ssp = data.projects.find((project) => project.id === "ssp");
+  assert.ok(ssp);
+  assert.equal(ssp.cycle, "2027");
+  assert.equal(ssp.status, "pending");
+  assert.equal(ssp.lastVerified, "2026-11-30");
+  const opening = ssp.dates.find((date) => date.id === "ssp-2027-open");
+  assert.equal(opening.date, "2027-01-04");
+  assert.equal(opening.time, "10:00");
+  assert.equal(opening.timezone, "America/New_York");
+  assert.equal(opening.status, "confirmed");
+  assert.match(opening.note.en, /future opening, not an already-open application/);
+  const deadline = ssp.dates.find((date) => date.id === "ssp-2027-application-deadline");
+  assert.equal(deadline.date, "TBD");
+  assert.equal(deadline.status, "pending");
+  assert.equal(deadline.time, undefined);
+  assert.equal(deadline.timezone, undefined);
+  assert.match(deadline.note.en, /early December 2026/);
+  for (const [id, date] of [
+    ["ssp-2026-open", "2025-12-31"],
+    ["ssp-2026-international", "2026-01-29"],
+    ["ssp-2026-domestic", "2026-02-19"],
+    ["ssp-2026-international-decisions", "2026-03-15"],
+    ["ssp-2026-domestic-decisions", "2026-04-15"],
+    ["ssp-2026-program-range", "2026-06-08"],
+  ]) {
+    const historical = ssp.dates.find((item) => item.id === id);
+    assert.equal(historical.date, date);
+    assert.equal(historical.status, "historical");
+  }
+  const application = ssp.sections.find((section) => section.id === "application-2027");
+  const tests = application.tables[0].rows.find((row) => row.cells[0].en === "2027 standardized and English tests");
+  assert.match(tests.cells[1].en, /International applicants must include English-proficiency test scores/);
+  assert.match(tests.cells[1].en, /do not specify accepted tests, minimum scores or exemptions/);
+  assert.match(tests.cells[1].en, /PSAT, ACT\/SAT and AP scores are not collected or considered/);
+  assert.match(application.tables[0].note.en, /AI permission is not inferred/);
+  assert.match(application.tables[0].note.en, /2026 evaluation study and random assignment remain historical only/);
+  const aidRows = ssp.sections.find((section) => section.id === "cost-aid-2027").tables[0].rows;
+  const fee = aidRows.find((row) => row.cells[0].en === "Full 2027 fee");
+  assert.equal(fee.status, "pending");
+  assert.match(fee.cells[1].en, /available in December 2026/);
+  assert.match(fee.cells[1].en, /US\$11,800 applies only to 2026/);
+  const income = aidRows.find((row) => row.cells[0].en === "Income reference, not a guarantee").cells[1].en;
+  assert.match(income, /approximately US\$140,000 or less/);
+  assert.match(income, /does not guarantee a free place for a Chinese family/);
+  const china = ssp.sections.find((section) => section.id === "china-path-2027").bullets.map((bullet) => bullet.en).join(" ");
+  assert.match(china, /English-medium schooling is not assumed to grant an exemption/);
+  assert.match(china, /international deadline is unpublished/);
+  const track = ssp.facts.find((fact) => fact.label.en === "2027 research-track clarification");
+  assert.equal(track.status, "conflict");
+  assert.match(track.value.en, /does not establish that synthetic chemistry replaces cell biology in 2027/);
+  const oldSelection = ssp.sections.find((section) => section.id === "application-selection");
+  assert.ok(oldSelection.tables[0].rows.some((row) => row.cells[0].en === "2026 lottery"));
+  assert.match(ssp.sections.find((section) => section.id === "cost-aid").title.en, /2026 Cost and Aid — Historical/);
+  const sourceById = new Map(data.sources.map((source) => [source.id, source]));
+  for (const id of ["ssp-home", "ssp-application-2026", "ssp-aid-2026", "ssp-faq-2026", "ssp-getting-started-2026"]) {
+    assert.equal(sourceById.get(id).verifiedAt, "2026-11-30");
+  }
+  for (const id of ["ssp-research-tracks", "ssp-astrophysics-2026", "ssp-biochemistry-2026", "ssp-bacterial-genomics-2026", "ssp-cell-biology-2026", "ssp-evaluation-2026", "ssp-interest-2027"]) {
+    assert.equal(sourceById.get(id).verifiedAt, "2026-08-04", `${id} must not inherit a date from an unread source`);
+  }
+  const html = await readRoute("/summer/ssp", data);
+  assert.match(visibleText(html), /2027-01-04 10:00/);
+  assert.match(visibleText(html), /applications are not open yet/);
+  assert.match(visibleText(html), /International applicants must include English-proficiency test scores/);
+});
+
 test("static AP AB records 2026 FRQ and scoring-guide index scope without refreshing unrelated courses or sources", async () => {
   const data = await loadStaticData();
   const ab = data.projects.find((project) => project.id === "ap-calculus-ab");
