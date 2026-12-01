@@ -7,6 +7,58 @@ import { fileURLToPath } from "node:url";
 const testDirectory = path.dirname(fileURLToPath(import.meta.url));
 const outputDirectory = path.resolve(testDirectory, "../outputs/mathpath-static");
 
+test("static SUMaC limits its academic update to recommendations and preserves source and deadline boundaries", async () => {
+  const data = await loadStaticData();
+  const sumac = data.projects.find((project) => project.id === "sumac");
+  assert.equal(sumac.lastVerified, "2026-12-01");
+  assert.equal(sumac.status, "conflict");
+  const scope = sumac.sections.find((section) => section.id === "academic-preparation-current");
+  assert.ok(scope);
+  assert.match(scope.intro.en, /not newly imposed eligibility thresholds/);
+  const rows = scope.tables[0].rows;
+  assert.match(rows.find((row) => row.cells[0].en === "Program I: proofs and foundations").cells[1].en, /induction, contradiction and contrapositive proofs/);
+  assert.match(rows.find((row) => row.cells[0].en === "Program I: typical admitted background").cells[1].en, /typical background, not a uniform score cutoff or mandatory course checklist/);
+  assert.match(rows.find((row) => row.cells[0].en === "Program I: competition experience").cells[1].en, /Prior mathematics-competition participation is not required for Program I/);
+  assert.match(rows.find((row) => row.cells[0].en === "Program II: deeper preparation").cells[1].en, /Group-theory experience is recommended but explicitly not required/);
+  for (const row of rows) assert.deepEqual(row.sourceIds, ["sumac-academics-2026"]);
+  assert.match(scope.tables[0].note.en, /Summer Institutes, a different program requiring a separate application/);
+  assert.match(scope.tables[0].note.en, /Its deadlines do not apply to SUMaC/);
+  const application = sumac.dates.find((date) => date.id === "sumac-2027-application");
+  assert.equal(application.date, "2027-01-07");
+  assert.equal(application.time, "23:59");
+  assert.equal(application.timezone, "America/Los_Angeles");
+  assert.ok(!sumac.dates.some((date) => date.date === "2027-03-04" || date.endDate === "2027-03-04"), "another Stanford program's deadline must not enter SUMaC's calendar");
+  const historical = sumac.sections.find((section) => section.id === "academics");
+  assert.match(historical.title.en, /2026 Program I \/ II Course Record/);
+  assert.match(historical.intro.en, /prior 2026 course-content record is retained/);
+  assert.match(historical.tables[0].note.en, /earlier 2026 summary framed proof experience/);
+  assert.match(historical.tables[0].note.en, /No comparable historical official text was available/);
+  assert.match(historical.tables[0].note.en, /does not establish uniform hard thresholds for that cycle/);
+  assert.doesNotMatch(historical.tables[0].note.en, /Both require proof experience/);
+  const costs = sumac.sections.find((section) => section.id === "cost-aid-2027").tables[0].rows;
+  assert.equal(costs.find((row) => row.cells[0].en === "Online-cohort conflict").status, "conflict");
+  assert.match(costs.find((row) => row.cells[0].en === "Online-cohort conflict").cells[1].en, /85 online students and the homepage states 64/);
+  assert.equal(costs.find((row) => row.cells[0].en === "Deposit-refund conflict").status, "conflict");
+  const sourceById = new Map(data.sources.map((source) => [source.id, source]));
+  assert.equal(sourceById.get("sumac-academics-2026").verifiedAt, "2026-12-01");
+  for (const id of ["sumac-overview-2026", "sumac-admissions-2026", "sumac-tuition-2027", "sumac-financial-aid-2027", "sumac-application-questions-2027", "sumac-international-2027"]) {
+    assert.equal(sourceById.get(id).verifiedAt, "2026-11-27", `${id} must not inherit the academic update date`);
+  }
+  for (const id of ["sumac-aid-2026", "sumac-online-2026", "sumac-international"]) {
+    assert.equal(sourceById.get(id).verifiedAt, "2026-08-04", `${id} was not reread in this academic check`);
+  }
+  const resourceSource = await readFile(path.resolve(testDirectory, "../app/data/learning-resources-programs.ts"), "utf8");
+  const academicRecord = resourceSource.match(/id: "sumac-academic-tracks",[\s\S]*?\n  },/)?.[0];
+  assert.ok(academicRecord);
+  assert.match(academicRecord, /verifiedAt: "2026-12-01"/);
+  assert.match(resourceSource, /const VERIFIED_AT = "2026-08-04"/);
+  const html = await readRoute("/summer/sumac", data);
+  assert.match(html, /id="academic-preparation-current"/);
+  assert.match(visibleText(html), /Prior mathematics-competition participation is not required for Program I/);
+  assert.match(visibleText(html), /Group-theory experience is recommended but explicitly not required/);
+  assert.doesNotMatch(visibleText(html), /2027-03-04|March 4, 2027/);
+});
+
 test("static SSP preserves the 2027 future-opening, international-aid and unpublished-field boundaries", async () => {
   const data = await loadStaticData();
   const ssp = data.projects.find((project) => project.id === "ssp");
@@ -150,7 +202,7 @@ test("static SUMaC preserves 2027 application, aid and conflict scopes alongside
   assert.ok(sumac, "SUMaC is missing from the static payload");
   assert.equal(sumac.cycle, "2027");
   assert.equal(sumac.status, "conflict");
-  assert.equal(sumac.lastVerified, "2026-11-27");
+  assert.equal(sumac.lastVerified, "2026-12-01");
   assert.ok(!sumac.eligibilityTags.includes("age-15-plus"), "an unconfirmed current age minimum must not remain a filter tag");
   const eligibility = sumac.facts.find((fact) => fact.label.en === "2027 eligibility");
   assert.match(eligibility.value.en, /Grade 10 or 11/);

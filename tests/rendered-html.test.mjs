@@ -3,6 +3,38 @@ import test from "node:test";
 
 const staleDemoCopy = /codex-preview|Your site is taking shape|这是一个演示型规则引擎|正式版本可接入/i;
 
+test("SUMaC separates academic recommendations from mandatory credentials and other Stanford deadlines", async () => {
+  const html = await renderHtml("/summer/sumac");
+  const scope = html.match(/<section\b[^>]*id="academic-preparation-current"[^>]*>[\s\S]*?<\/section>/)?.[0];
+  assert.ok(scope, "SUMaC must expose its current academic-preparation guidance");
+  const text = visibleText(scope);
+  for (const pattern of [
+    /recommended preparation and typical backgrounds/,
+    /not newly imposed eligibility thresholds/,
+    /reading and writing proofs, strong high-school geometry and algebra/,
+    /induction, contradiction and contrapositive proofs/,
+    /subset\/superset\/intersection notation/,
+    /typical background, not a uniform score cutoff or mandatory course checklist/,
+    /Prior mathematics-competition participation is not required for Program I/,
+    /Group-theory experience is recommended but explicitly not required/,
+    /Stanford Pre-Collegiate Summer Institutes, a different program requiring a separate application/,
+    /Its deadlines do not apply to SUMaC/,
+  ]) assert.match(text, pattern);
+  assert.match(visibleText(html), /2027-01-07 23:59/);
+  assert.doesNotMatch(visibleText(html), /2027-03-04|March 4, 2027/);
+  assert.match(visibleText(html), /2026 Program I \/ II Course Record/);
+  assert.match(visibleText(html), /No comparable historical official text was available/);
+  assert.match(visibleText(html), /does not establish uniform hard thresholds for that cycle/);
+  assert.doesNotMatch(visibleText(html), /Both require proof experience/);
+  assert.match(visibleText(html), /admissions was not reread today/);
+  const card = html.match(/<article\b[^>]*data-resource-id="sumac-academic-tracks"[^>]*>[\s\S]*?<\/article>/)?.[0];
+  assert.ok(card, "SUMaC academic preparation must remain available as an official resource");
+  assert.match(card, /href="https:\/\/sumac\.spcs\.stanford\.edu\/sumac-academics"/);
+  assert.match(visibleText(card), /Prior mathematics competitions are not required for Program I/);
+  assert.match(visibleText(card), /group-theory experience is recommended but not required for Program II/);
+  assert.match(visibleText(card), /Typical admitted backgrounds are not hard thresholds/);
+});
+
 test("SSP distinguishes its future 2027 opening and required international English scores from 2026 history", async () => {
   const html = await renderHtml("/summer/ssp");
   const text = visibleText(html);

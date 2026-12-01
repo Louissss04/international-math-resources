@@ -325,9 +325,10 @@ export const programLearningResources: LearningResourceRecord[] = [
     provider: t("斯坦福大学预科教育", "Stanford Pre-Collegiate Studies"),
     url: "https://sumac.spcs.stanford.edu/sumac-academics",
     kind: "courseware",
-    description: t("比较 Program I 的抽象代数与数论、Program II 的代数拓扑，以及各方向建议的证明和群论基础。", "Compares Program I in abstract algebra and number theory with Program II in algebraic topology, including recommended proof and group-theory preparation."),
+    description: t("比较 Program I（抽象代数与数论）及 Program II（代数拓扑）的推荐准备，涵盖证明、逻辑、集合符号与常见数论背景。", "Compare recommended preparation for Program I (abstract algebra and number theory) and Program II (algebraic topology), including proofs, logic, set notation and typical number-theory background."),
     access: "free",
-    verifiedAt: VERIFIED_AT,
+    note: t("Program I 不要求既往数学竞赛经历；Program II 群论经验是建议而非必需。不把典型录取者背景变成硬门槛，不据核验日声称新增资格或保证 2027 课程。", "Prior mathematics competitions are not required for Program I, and group-theory experience is recommended but not required for Program II. Typical admitted backgrounds are not hard thresholds; this check does not establish new eligibility or guarantee 2027 course content."),
+    verifiedAt: "2026-12-01",
   },
   {
     id: "sumac-application-questions",

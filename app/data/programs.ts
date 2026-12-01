@@ -568,8 +568,9 @@ export const programSources: SourceRecord[] = [
     owner: t("斯坦福大学预科教育", "Stanford Pre-Collegiate Studies"),
     url: "https://sumac.spcs.stanford.edu/sumac-academics",
     kind: "official",
-    verifiedAt: VERIFIED_AT,
-    appliesTo: "SUMaC 2026",
+    verifiedAt: "2026-12-01",
+    appliesTo: "SUMaC current academic-track descriptions and recommended preparation; prior 2026 course history",
+    note: t("2026 年 12 月 1 日重读当前学术页，补充推荐准备与非必需经历的区别；页面未给这些文字的发布日期，不称新增资格或 2027 课程保证。此前 2026 课程记录继续保留为历史。", "The current academic page was reread on December 1, 2026 to distinguish recommended preparation from non-required experience. No publication date for this wording was established; it is not presented as new eligibility or a guaranteed 2027 curriculum. Prior 2026 course records remain historical."),
   },
   {
     id: "sumac-aid-2026",
@@ -1634,7 +1635,7 @@ export const programProjects: ProjectRecord[] = [
     costBand: "high",
     status: "conflict",
     cycle: "2027",
-    lastVerified: "2026-11-27",
+    lastVerified: "2026-12-01",
     alerts: [{
       title: t("2027 申请开放：1 月 7 日截止", "2027 applications open: January 7 deadline"),
       body: t("2027 主申请及学术补充材料于 1 月 7 日 23:59 太平洋时间截止；助学金 PFS 和文件分别为 1 月 14 日、21 日，助学金页未给具体时刻／时区。2026 年 2 月的旧截止已归入历史，不能用于本届申请。", "The 2027 application and academic supplemental materials are due January 7 at 11:59 pm Pacific Time. Financial-aid PFS and documents are due January 14 and 21 respectively, without precise times or time zones on the aid page. The old February 2026 dates remain historical, not this cycle's deadlines."),
@@ -1752,15 +1753,31 @@ export const programProjects: ProjectRecord[] = [
         }],
       },
       {
+        id: "academic-preparation-current",
+        title: t("当前学术准备建议", "Current Academic Preparation Recommendations"),
+        intro: t("当前学术页说明两个方向的推荐准备与常见背景。这些描述不是本次新增的硬性资格门槛，也不是 2027 具体课程或录取保证。", "The current academic page describes recommended preparation and typical backgrounds for the two tracks, not newly imposed eligibility thresholds or a guarantee of specific 2027 courses or admission."),
+        tables: [{
+          columns: [t("方向／事项", "Track / item"), t("官方建议及范围", "Official guidance and scope")],
+          rows: [
+            { cells: [t("Program I：证明与基础", "Program I: proofs and foundations"), t("建议具有读写数学证明的经验和扎实的高中几何、代数基础，熟悉归纳、反证、逆否等证明方法、基本数学逻辑及子集／超集／交集符号。", "Recommended preparation includes reading and writing proofs, strong high-school geometry and algebra, induction, contradiction and contrapositive proofs, basic mathematical logic, and subset/superset/intersection notation.")], sourceIds: ["sumac-academics-2026"] },
+            { cells: [t("Program I：常见录取背景", "Program I: typical admitted background"), t("官网描述典型录取者通常学过数论，熟悉模运算及其基础理论结果；这是常见背景描述，不是统一考试分数或必须修过的课程清单。", "The page describes admitted students as typically familiar with number theory, modular arithmetic and basic theoretical results. This is a typical background, not a uniform score cutoff or mandatory course checklist.")], sourceIds: ["sumac-academics-2026"] },
+            { cells: [t("Program I：竞赛经历", "Program I: competition experience"), t("不要求既往参加过数学竞赛；不要把竞赛经历当作该方向的必交资格。", "Prior mathematics-competition participation is not required for Program I; it is not a compulsory eligibility credential.")], sourceIds: ["sumac-academics-2026"] },
+            { cells: [t("Program II：更深入的准备", "Program II: deeper preparation"), t("建议有更深入的证明经验、对高等数学的深入兴趣及快速学习新数学的能力。群论经验是建议准备，但官网明确不要求；常见背景为曾参加 Program I 或熟悉其内容。", "Recommended preparation includes greater proof experience, sustained interest in higher mathematics and learning new mathematics quickly. Group-theory experience is recommended but explicitly not required; participants typically have Program I experience or familiarity with its content.")], sourceIds: ["sumac-academics-2026"] },
+          ],
+          note: t("同页另提 Stanford Pre-Collegiate Summer Institutes，但那是需另行申请的不同项目，其截止日不适用于 SUMaC。SUMaC 的申请日期仍以本页当届招生来源为准。", "The same page also mentions Stanford Pre-Collegiate Summer Institutes, a different program requiring a separate application. Its deadlines do not apply to SUMaC; use SUMaC's current admissions sources for this program's dates."),
+        }],
+      },
+      {
         id: "academics",
         title: t("2026 Program I / II 课程记录", "2026 Program I / II Course Record"),
+        intro: t("以下保留此前 2026 课程内容记录，旧站内概述的措辞强度按表注说明。现行准备建议见上方专节，不从历史概述推定本届新增硬性资格。", "The prior 2026 course-content record is retained, with the wording strength of the earlier site summary clarified in the table note. Use the current preparation section above; the historical summary does not establish additional current eligibility requirements."),
         tables: [{
           columns: [t("课程", "Track"), t("主要内容", "Content"), t("先修背景", "Preparation")],
           rows: [
             { cells: [t("Program I", "Program I"), t("Abstract Algebra and Number Theory：代数结构、数论、编码、密码和对称性。", "Abstract Algebra and Number Theory: algebraic structures, number theory, coding, cryptography, and symmetry.")], sourceIds: ["sumac-academics-2026"] },
             { cells: [t("Program II", "Program II"), t("Algebraic Topology：用群等代数概念研究连续形变下保持不变的性质。", "Algebraic Topology: using groups and other algebraic ideas to study properties invariant under continuous deformation.")], sourceIds: ["sumac-academics-2026"] },
           ],
-          note: t("两门均要求证明经验和扎实的高中代数、几何；Program II 通常要求 Program I 内容或同等准备。", "Both require proof experience and strong high-school algebra and geometry; Program II normally expects Program I content or equivalent preparation."),
+          note: t("此前站内 2026 概述曾将证明经验、扎实高中代数与几何，以及 Program II 的 Program I 内容或同等准备写成要求。本轮没有可比的旧官方正文，不据此认定旧届存在统一硬门槛；当前官方推荐见上方。", "The site's earlier 2026 summary framed proof experience, strong high-school algebra and geometry, and Program I content or equivalent preparation for Program II as requirements. No comparable historical official text was available in this check, so this does not establish uniform hard thresholds for that cycle. Current official recommendations are described above."),
         }],
         bullets: [
           t("课程不设成绩，但教师会持续提供学习反馈。", "Coursework is ungraded, with regular feedback from the teaching staff."),
@@ -1793,6 +1810,7 @@ export const programProjects: ProjectRecord[] = [
         id: "sumac-verification-history",
         title: t("周期与核验记录", "Cycle and Verification Record"),
         paragraphs: [
+          t("2026 年 12 月 1 日：本次补充当前学术页的推荐准备、Program I 竞赛经历非必需及 Program II 群论经验非必需说明，不据核验日宣称主办方刚改变资格，也不覆盖 2026 课程历史。本次只读取首页、学费和学术页；首页 64 人与此前 11 月 27 日招生页 85 人的冲突继续保留，招生页本轮未重读。学费及退款冲突未见变化；未进入账户、打开文件或核验其他项目。", "December 1, 2026: added current academic preparation guidance, including non-required competition experience for Program I and non-required group-theory experience for Program II. This is not claimed as a newly changed policy and does not overwrite 2026 course history. Only the homepage, tuition and academics were read. The homepage's 64 students remain in conflict with 85 previously read on admissions on November 27; admissions was not reread today. Tuition and refund wording are unchanged; accounts, files and other programs were not accessed."),
           t("2026 年 11 月 27 日：在当前官网确认 2027 申请已开放并补充 1 月 7 日截止、2027 项目日期、学费、资助截止及当前中国／国际申请路径。官网没有给出本次申请实际开放日，不能把核验日写成开放日。2026 年 2 月申请截止、4 月 17 日录取确认、旧学费和材料保留为历史，不覆盖为 2027 数据。", "November 27, 2026: verified open 2027 applications and added the January 7 deadline, 2027 session dates, tuition, aid dates and current China/international route. The site does not give the actual opening date in the pages read; the verification date is not the opening date. February 2026 deadlines, the April 17 offer response, old tuition and materials remain historical rather than being overwritten with 2027 values."),
           t("本轮只读取首页、招生、当前学费、助学金、申请问答和国际问答，未进入账户或打开申请试题／资助 PDF。2026 年曾记录最低 15 岁；当前已读页未单列该数字，不据此宣称年龄资格已降低。在线人数 85／64 和定金退款表述冲突保留，待项目澄清；当前申请 AI 使用规则、录取确认及缴费具体截止须继续核对。", "This round read only the homepage, admissions, current tuition, aid, application FAQ and international FAQ, without entering accounts or opening entrance problems or aid PDFs. A minimum age of 15 was recorded for 2026; its omission from the current pages read is not evidence of lowered eligibility. Online cohort counts of 85/64 and deposit-refund wording remain conflicts awaiting clarification; current application AI rules and exact offer-response and payment deadlines still need verification."),
         ],
