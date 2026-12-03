@@ -523,13 +523,13 @@ export const programLearningResources: LearningResourceRecord[] = [
   {
     id: "ssp-financial-aid-guide",
     projectIds: ["ssp"],
-    title: t("SSP 当前费用与国际生资助说明", "SSP Current Fees and International Aid Guidance"),
+    title: t("SSP 2027 项目费与国际生资助说明", "SSP 2027 Fees and International Aid Guidance"),
     provider: t("SSP International", "SSP International"),
     url: "https://ssp.org/fees-financial-aid/",
     kind: "official-guide",
-    description: t("说明 2027 全额费用待 12 月公布、录取后申请按需资助、财税材料翻译和学生本人旅费支持。", "Explains December publication of the full 2027 fee, post-admission need-based aid, translated financial records and participant travel support."),
+    description: t("查阅 2027 五周住宿项目全额费用 12,200 美元，以及录取后按需资助、财税文件翻译和学生本人旅费支持。", "See the US$12,200 fee for the 2027 five-week residential program and guidance on post-admission aid, translated financial documents and participant travel support."),
     access: "free",
     note: t("11,800 美元是 2026 历史费用。约 140,000 美元收入参考附家庭资产与开支条件，不是中国家庭自动获得全额资助的门槛。", "US$11,800 is the historical 2026 fee. The approximately US$140,000 income reference is conditional on family assets and expenses, not an automatic full-aid threshold for Chinese families."),
-    verifiedAt: "2026-11-30",
+    verifiedAt: "2026-12-03",
   },
 ];

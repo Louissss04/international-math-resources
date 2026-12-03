@@ -807,13 +807,13 @@ export const programSources: SourceRecord[] = [
   },
   {
     id: "ssp-aid-2026",
-    label: t("SSP 2027 资助说明与 2026 费用历史", "SSP 2027 Aid Guidance and 2026 Fee History"),
+    label: t("SSP 2027 项目费与国际生资助", "SSP 2027 Program Fee and International Aid"),
     owner: t("SSP International", "SSP International"),
     url: "https://ssp.org/fees-financial-aid/",
     kind: "official",
-    verifiedAt: "2026-11-30",
-    appliesTo: "SSP 2026 historical fee and current 2027 aid/publication window",
-    note: t("11,800 美元仅明确适用 2026；2027 全额费用将在 2026 年 12 月公布。收入约 140,000 美元的表述是附典型四人家庭资产与开支条件的资助预期，不能作为中国家庭自动免学费承诺。", "US$11,800 is explicitly the 2026 fee; the full 2027 fee will be published in December 2026. The approximately US$140,000 income reference is a conditional aid expectation for typical four-person-family assets and expenses, not an automatic free-place guarantee for Chinese families."),
+    verifiedAt: "2026-12-03",
+    appliesTo: "SSP 2027 residential program fee and international need-based aid; prior 2026 fee retained as history",
+    note: t("官方现列 2027 五周住宿项目费 12,200 美元；11,800 美元是此前记录的 2026 历史费用。约 140,000 美元收入参考附典型四人家庭资产与开支条件，不是中国家庭自动获得全额资助的门槛。", "The official page now lists US$12,200 for the 2027 five-week residential program; US$11,800 is the previously recorded 2026 fee. The approximately US$140,000 income reference is conditional on typical four-person-family assets and expenses, not an automatic full-aid threshold for Chinese families."),
   },
   {
     id: "ssp-research-tracks",
@@ -2086,7 +2086,7 @@ export const programProjects: ProjectRecord[] = [
     title: t("SSP Summer Science Program", "SSP Summer Science Program"),
     shortTitle: "SSP",
     organizer: t("SSP International", "SSP International"),
-    summary: t("SSP 是五周住宿型团队科研项目。2027 正式申请将于 1 月 4 日 10:00 美东时间开放；国际生须提交英语能力考试成绩，截止日和全额费用仍待 12 月公布。", "SSP is a five-week residential team-research program. The 2027 application is scheduled to open January 4 at 10:00 am Eastern Time; international applicants must submit English-proficiency test scores, while deadlines and the full fee await December publication."),
+    summary: t("SSP 是五周住宿型团队科研项目。2027 全额项目费为 12,200 美元；正式申请将于 1 月 4 日 10:00 美东时间开放，截止日仍待公布。国际生须提交英语能力考试成绩。", "SSP is a five-week residential team-research program. The full 2027 fee is US$12,200. Applications are scheduled to open January 4 at 10:00 am Eastern Time; deadlines remain unpublished. International applicants must submit English-proficiency test scores."),
     regions: ["global", "united-states", "canada"],
     gradeBands: ["grade-11"],
     eligibilityTags: ["current-high-school-junior", "age-15-18", "international-eligible", "formal-prerequisite-courses"],
@@ -2094,11 +2094,11 @@ export const programProjects: ProjectRecord[] = [
     costBand: "high",
     status: "pending",
     cycle: "2027",
-    lastVerified: "2026-11-30",
+    lastVerified: "2026-12-03",
     alerts: [{
       title: t("2027 申请开放日已公布，尚未开放", "2027 opening announced; applications are not open yet"),
-      body: t("2027 年 1 月 4 日 10:00 美东时间开放正式申请。截止日将于 2026 年 12 月上旬公布，2027 全额费用于 12 月公布；不要沿用 2026 国际／本土截止或 11,800 美元旧费用。", "The formal application opens January 4, 2027 at 10:00 am Eastern Time. Deadlines will be announced in early December 2026 and the full 2027 fee in December; do not reuse the 2026 international/domestic cutoffs or US$11,800 fee."),
-      sourceIds: ["ssp-application-2026", "ssp-getting-started-2026", "ssp-aid-2026"],
+      body: t("2027 年 1 月 4 日 10:00 美东时间开放正式申请。官网表示截止日将于 2026 年 12 月上旬公布；不要沿用 2026 国际／本土截止。", "The formal application opens January 4, 2027 at 10:00 am Eastern Time. The organizer says deadlines will be announced in early December 2026; do not reuse the 2026 international/domestic cutoffs."),
+      sourceIds: ["ssp-application-2026", "ssp-getting-started-2026"],
       tone: "warning",
     }, {
       title: t("国际生英语考试成绩为必交材料", "International applicants must include English-test scores"),
@@ -2112,10 +2112,10 @@ export const programProjects: ProjectRecord[] = [
       { label: t("团队与规模", "Teams and cohort"), value: t("每组三人；准备页描述与另外 35 名学生共同参加。2026 约录取 700 人是历史规模，不是 2027 名额。", "Students work in teams of three; the preparation page describes attending with 35 other students. Around 700 admissions in 2026 is historical, not a 2027 quota."), sourceIds: ["ssp-faq-2026", "ssp-getting-started-2026", "ssp-application-2026"] },
       { label: t("2027 研究方向待确认", "2027 research-track clarification"), value: t("当前准备页与导航列 Cell Biology，首页正文却列 synthetic chemistry。保留官方表述差异，不据此认定 2027 已将细胞生物替换为合成化学；2026 方向与任务见历史区。", "The current preparation page and navigation list Cell Biology, while the homepage body names synthetic chemistry. This discrepancy does not establish that synthetic chemistry replaces cell biology in 2027; 2026 tracks and tasks remain in the historical section."), status: "conflict", sourceIds: ["ssp-home", "ssp-getting-started-2026"] },
       { label: t("2026 校区分配（历史）", "2026 site assignment — historical"), value: t("此前 2026 记录为 SSP 在录取后统一分配且不能更换；2027 各校区安排不由本轮已读页确认。", "The previous 2026 record had SSP assigning sites after admission without changes; this check does not confirm the 2027 site lineup."), sourceIds: ["ssp-faq-2026"] },
-      { label: t("2026 项目费", "2026 fee"), value: t("最高 11,800 美元；招生评审不考虑家庭支付能力，项目承诺覆盖经评估家庭经济需求的 100%。", "The maximum 2026 fee was US$11,800. Admission was need-blind, and SSP stated that it covered 100% of assessed financial need."), sourceIds: ["ssp-aid-2026"] },
+      { label: t("2027 项目费", "2027 program fee"), value: t("全额为 12,200 美元。申请免费；录取不考虑资助需求，符合条件的录取者可申请按需资助。", "The full fee is US$12,200. There is no application fee; admission is need-blind, and admitted students can request need-based aid."), sourceIds: ["ssp-aid-2026"] },
       { label: t("项目形式", "Program format"), value: t("以合作科研训练为主，当前申请页说明不设课程成绩或测试；不是纯数学夏校。", "The program centers on collaborative science research; the current application page describes an absence of grades or tests. It is not a pure-mathematics summer program."), sourceIds: ["ssp-application-2026"] },
       { label: t("中国及国际申请者", "China and international applicants"), value: t("在美国境外上学，或不是美国公民／永久居民，即按国际申请者处理；中国学生须准备英语能力考试成绩。2027 国际／本土截止尚未公布，不沿用旧届较早国际截止。录取后可申请按需资助及本人必要旅费。", "Anyone studying outside the U.S., or who is not a U.S. citizen or permanent resident, is international; students in China must prepare English-proficiency test scores. The 2027 international/domestic deadlines are unpublished, so the prior earlier international cutoff is not carried forward. Aid and necessary participant travel support may be requested after admission."), sourceIds: ["ssp-getting-started-2026", "ssp-faq-2026", "ssp-aid-2026"] },
-      { label: t("2027 申请状态", "2027 application status"), value: t("已公布未来开放时间：2027 年 1 月 4 日 10:00 美东时间，现仍未开放。申请截止于 2026 年 12 月上旬公布，全额费用于 12 月公布；确切项目日期与校区安排仍待确认。", "A future opening is announced for January 4, 2027 at 10:00 am Eastern Time; applications are not open yet. Deadlines will be published in early December 2026 and the full fee in December; exact program dates and site arrangements remain pending."), status: "pending", sourceIds: ["ssp-application-2026", "ssp-aid-2026", "ssp-getting-started-2026"] },
+      { label: t("2027 申请状态", "2027 application status"), value: t("已公布未来开放时间：2027 年 1 月 4 日 10:00 美东时间，现仍未开放。官网表示申请截止于 2026 年 12 月上旬公布；确切项目日期与校区安排仍待确认。", "A future opening is announced for January 4, 2027 at 10:00 am Eastern Time; applications are not open yet. The organizer says deadlines will be published in early December 2026; exact program dates and site arrangements remain pending."), status: "pending", sourceIds: ["ssp-application-2026", "ssp-getting-started-2026"] },
     ],
     dates: [
       { id: "ssp-2027-open", label: t("2027 正式申请开放", "2027 formal application opens"), date: "2027-01-04", time: "10:00", timezone: "America/New_York", region: t("全球", "Global"), status: "confirmed", sourceIds: ["ssp-application-2026", "ssp-getting-started-2026"], note: t("官网明确未来开放安排，不是本轮核验时已经开放；意向登记不等于正式申请。", "This is the organizer's future opening, not an already-open application at the time of this check; an interest form is not a formal application.") },
@@ -2151,7 +2151,7 @@ export const programProjects: ProjectRecord[] = [
         tables: [{
           columns: [t("事项", "Item"), t("当前说明", "Current information")],
           rows: [
-            { cells: [t("2027 全额费用", "Full 2027 fee"), t("未公布，官网说明将于 2026 年 12 月公布；11,800 美元只适用 2026。", "Not yet published; the organizer says it will be available in December 2026. US$11,800 applies only to 2026.")], status: "pending", sourceIds: ["ssp-aid-2026"] },
+            { cells: [t("2027 全额费用", "Full 2027 fee"), t("五周住宿项目为 12,200 美元，包括学费、住宿、餐食、用品、当地实地活动与交通。", "US$12,200 for the five-week residential program, including tuition, room, board, supplies, and local field trips and transportation.")], status: "confirmed", sourceIds: ["ssp-aid-2026"] },
             { cells: [t("按需资助", "Need-based aid"), t("项目承诺覆盖录取者经评估需求的 100%，不含贷款；可包括学生本人所需旅费，不含陪同家长旅行。", "The program commits to covering 100% of demonstrated need for admitted students without loans. This may include the participating student's required travel, not an accompanying parent's travel.")], sourceIds: ["ssp-aid-2026", "ssp-faq-2026"] },
             { cells: [t("收入参考不是保证", "Income reference, not a guarantee"), t("费用页对 2027 的预期为：具有典型四人家庭开支与资产、年收入约 140,000 美元或以下者，可能获全额或部分资助。家庭收入、资产、受抚养人数及特殊开支均会评估，不能仅凭该美元数字承诺中国家庭免费参加。", "The fee page anticipates full or partial aid in 2027 for families with typical four-person-household expenses and assets and annual income of approximately US$140,000 or less. Income, assets, dependents and unusual costs are assessed; this dollar reference alone does not guarantee a free place for a Chinese family.")], sourceIds: ["ssp-aid-2026"] },
             { cells: [t("中国等国际家庭", "International families including China"), t("国际生录取后可由家长／监护人申请资助，财税文件须提供英文翻译。申请状态页提供资助申请请求；具体资助截止在录取时通知，目前没有可用于所有人的统一日期。", "After admission, international families may request aid through a parent or guardian, with English translations of financial/tax documents. The application status page provides the request route; aid deadlines are communicated at admission, not as a currently published universal date.")], sourceIds: ["ssp-aid-2026", "ssp-faq-2026"] },
@@ -2166,6 +2166,7 @@ export const programProjects: ProjectRecord[] = [
           t("在中国或其他美国境外地区上学，或者不是美国公民／永久居民，即属于国际申请者；在美交换且非美国公民／永久居民者也按国际生处理。", "Students are international if they attend school outside the U.S. or are not U.S. citizens/permanent residents; non-citizen/non-permanent-resident exchange students in the U.S. are also international."),
           t("按官网未来开放安排使用正式在线申请；现有意向登记仅提供提醒，不是已提交正式申请，也不是录取或名额保证。2027 国际截止待公布，不沿用 2026 较早截止。", "Use the official online application when it opens. The interest form provides reminders, not a formal submitted application, admission or a guaranteed place. The 2027 international deadline is unpublished and the earlier 2026 cutoff is not reused."),
           t("提前准备本校数学／科学教师推荐、正式课程记录及英语能力考试成绩；英语考试种类、最低分与豁免须向项目确认，不能将“英语授课学校”自行视为免交。", "Prepare a school mathematics/science recommendation, formal coursework records and English-proficiency test scores. Confirm accepted English tests, score minima and exemptions with the program; English-medium schooling is not assumed to grant an exemption."),
+          t("预算以 12,200 美元的 2027 全额项目费为准。录取后，家长或监护人可申请按需资助并提交财税文件英文翻译，可同时申请学生本人必要旅费；项目不承担陪同家长或监护人的旅费。", "Use US$12,200 as the published 2027 program fee before aid. After admission, a parent or guardian may request need-based aid with English translations of financial documents, including a request for the student's necessary travel; travel for accompanying parents or guardians is not covered."),
         ],
       },
       {
@@ -2243,8 +2244,9 @@ export const programProjects: ProjectRecord[] = [
         id: "ssp-verification-history",
         title: t("周期与核验记录", "Cycle and Verification Record"),
         paragraphs: [
+          t("2026 年 12 月 3 日：官网费用页已确认 2027 全额项目费为 12,200 美元，并继续说明录取后的国际生资助路径。11,800 美元仅是 2026 历史费用。申请页仍未列当届截止；本次重读的评估研究页只说明 2026 年，不证明 2027 沿用随机分配。", "3 December 2026: the official fee page confirms the full 2027 program fee of US$12,200 and retains post-admission aid guidance for international students. US$11,800 applies only to 2026. The application page still lists no current-cycle deadline; the evaluation page reread this round describes 2026 only and does not establish random assignment for 2027."),
           t("2026 年 11 月 30 日：将此前“2027 仅有意向登记、开放日未公布”补充为已公布未来正式开放时间；保留尚未公布的截止、费用和确切校区日程。新增 2027 国际生英语能力考试成绩必交说明；2026 可交英语证明、旧截止、11,800 美元费用和随机分配均留作历史，不据此宣称主办方当天修改政策。", "30 November 2026: replaced the earlier interest-form-only/unpublished-opening description with the announced future formal opening, while retaining unpublished deadlines, the full fee and exact site dates. Added the 2027 requirement for international English-proficiency test scores. The 2026 optional-evidence wording, old deadlines, US$11,800 fee and random assignment remain historical; the check date is not claimed as a same-day policy change."),
-          t("本次只读取官网首页、申请、费用与资助、Getting Started 和 FAQ 五页，未进入申请账户或打开其他方向页、荣誉守则及文件。未读来源日期不刷新；synthetic chemistry／Cell Biology 差异、英语成绩认可细则及当届 AI 规则继续待确认。", "This check read only the homepage, application, fees/aid, Getting Started and FAQ pages, without entering accounts or opening other track pages, the Honor Code or files. Unread source dates are unchanged; synthetic chemistry/Cell Biology wording, accepted English-score details and current AI rules remain to be clarified."),
+          t("11 月 30 日轮次只读取官网首页、申请、费用与资助、Getting Started 和 FAQ 五页，未进入申请账户或打开其他方向页、荣誉守则及文件。synthetic chemistry／Cell Biology 差异、英语成绩认可细则及当届 AI 规则继续待确认。", "The 30 November check covered only the homepage, application, fees/aid, Getting Started and FAQ pages, without entering accounts or opening other track pages, the Honor Code or files. Synthetic chemistry/Cell Biology wording, accepted English-score details and current AI rules remain to be clarified."),
         ],
       },
     ],

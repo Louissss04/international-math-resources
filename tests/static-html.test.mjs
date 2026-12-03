@@ -59,13 +59,13 @@ test("static SUMaC limits its academic update to recommendations and preserves s
   assert.doesNotMatch(visibleText(html), /2027-03-04|March 4, 2027/);
 });
 
-test("static SSP preserves the 2027 future-opening, international-aid and unpublished-field boundaries", async () => {
+test("static SSP confirms the 2027 fee while preserving future-opening, aid and deadline boundaries", async () => {
   const data = await loadStaticData();
   const ssp = data.projects.find((project) => project.id === "ssp");
   assert.ok(ssp);
   assert.equal(ssp.cycle, "2027");
   assert.equal(ssp.status, "pending");
-  assert.equal(ssp.lastVerified, "2026-11-30");
+  assert.equal(ssp.lastVerified, "2026-12-03");
   const opening = ssp.dates.find((date) => date.id === "ssp-2027-open");
   assert.equal(opening.date, "2027-01-04");
   assert.equal(opening.time, "10:00");
@@ -99,23 +99,34 @@ test("static SSP preserves the 2027 future-opening, international-aid and unpubl
   assert.match(application.tables[0].note.en, /2026 evaluation study and random assignment remain historical only/);
   const aidRows = ssp.sections.find((section) => section.id === "cost-aid-2027").tables[0].rows;
   const fee = aidRows.find((row) => row.cells[0].en === "Full 2027 fee");
-  assert.equal(fee.status, "pending");
-  assert.match(fee.cells[1].en, /available in December 2026/);
-  assert.match(fee.cells[1].en, /US\$11,800 applies only to 2026/);
+  assert.equal(fee.status, "confirmed");
+  assert.deepEqual(fee.sourceIds, ["ssp-aid-2026"]);
+  assert.match(fee.cells[1].en, /US\$12,200 for the five-week residential program/);
+  assert.match(fee.cells[1].en, /tuition, room, board, supplies, and local field trips and transportation/);
+  assert.match(fee.cells[1].zh, /12,200\s*美元/);
+  assert.doesNotMatch(fee.cells[1].en, /US\$11,800|not yet published/i);
   const income = aidRows.find((row) => row.cells[0].en === "Income reference, not a guarantee").cells[1].en;
   assert.match(income, /approximately US\$140,000 or less/);
   assert.match(income, /does not guarantee a free place for a Chinese family/);
   const china = ssp.sections.find((section) => section.id === "china-path-2027").bullets.map((bullet) => bullet.en).join(" ");
   assert.match(china, /English-medium schooling is not assumed to grant an exemption/);
   assert.match(china, /international deadline is unpublished/);
+  assert.match(china, /US\$12,200/);
   const track = ssp.facts.find((fact) => fact.label.en === "2027 research-track clarification");
   assert.equal(track.status, "conflict");
   assert.match(track.value.en, /does not establish that synthetic chemistry replaces cell biology in 2027/);
   const oldSelection = ssp.sections.find((section) => section.id === "application-selection");
   assert.ok(oldSelection.tables[0].rows.some((row) => row.cells[0].en === "2026 lottery"));
-  assert.match(ssp.sections.find((section) => section.id === "cost-aid").title.en, /2026 Cost and Aid — Historical/);
+  const oldCost = ssp.sections.find((section) => section.id === "cost-aid");
+  assert.match(oldCost.title.en, /2026 Cost and Aid — Historical/);
+  const oldFee = oldCost.tables[0].rows.find((row) => row.cells[0].en === "Maximum program fee");
+  assert.match(oldFee.cells[1].en, /US\$11,800/);
+  assert.match(oldFee.cells[1].zh, /11,800\s*美元/);
+  assert.doesNotMatch(oldFee.cells[1].en, /US\$12,200/);
   const sourceById = new Map(data.sources.map((source) => [source.id, source]));
-  for (const id of ["ssp-home", "ssp-application-2026", "ssp-aid-2026", "ssp-faq-2026", "ssp-getting-started-2026"]) {
+  assert.equal(sourceById.get("ssp-aid-2026").verifiedAt, "2026-12-03");
+  assert.equal(sourceById.get("ssp-aid-2026").url, "https://ssp.org/fees-financial-aid/");
+  for (const id of ["ssp-home", "ssp-application-2026", "ssp-faq-2026", "ssp-getting-started-2026"]) {
     assert.equal(sourceById.get(id).verifiedAt, "2026-11-30");
   }
   for (const id of ["ssp-research-tracks", "ssp-astrophysics-2026", "ssp-biochemistry-2026", "ssp-bacterial-genomics-2026", "ssp-cell-biology-2026", "ssp-evaluation-2026", "ssp-interest-2027"]) {
@@ -125,6 +136,17 @@ test("static SSP preserves the 2027 future-opening, international-aid and unpubl
   assert.match(visibleText(html), /2027-01-04 10:00/);
   assert.match(visibleText(html), /applications are not open yet/);
   assert.match(visibleText(html), /International applicants must include English-proficiency test scores/);
+  assert.match(visibleText(html), /US\$12,200/);
+  assert.match(visibleText(html), /2026 Cost and Aid — Historical/);
+  assert.match(visibleText(html), /US\$11,800/);
+  const aidCard = html.match(/<article\b[^>]*data-resource-id="ssp-financial-aid-guide"[^>]*>[\s\S]*?<\/article>/)?.[0];
+  assert.ok(aidCard);
+  assert.match(visibleText(aidCard), /US\$12,200 fee for the 2027 five-week residential program/);
+  const resourceSource = await readFile(path.resolve(testDirectory, "../app/data/learning-resources-programs.ts"), "utf8");
+  const aidRecord = resourceSource.match(/id: "ssp-financial-aid-guide",[\s\S]*?\n  },/)?.[0];
+  assert.ok(aidRecord);
+  assert.match(aidRecord, /verifiedAt: "2026-12-03"/);
+  assert.doesNotMatch(visibleText(html), /full 2027 fee in December|the full fee in December/);
 });
 
 test("static AP AB records 2026 FRQ and scoring-guide index scope without refreshing unrelated courses or sources", async () => {

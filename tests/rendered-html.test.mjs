@@ -35,7 +35,7 @@ test("SUMaC separates academic recommendations from mandatory credentials and ot
   assert.match(visibleText(card), /Typical admitted backgrounds are not hard thresholds/);
 });
 
-test("SSP distinguishes its future 2027 opening and required international English scores from 2026 history", async () => {
+test("SSP distinguishes its 2027 fee, future opening and international English requirements from 2026 history", async () => {
   const html = await renderHtml("/summer/ssp");
   const text = visibleText(html);
   for (const pattern of [
@@ -43,7 +43,6 @@ test("SSP distinguishes its future 2027 opening and required international Engli
     /America\/New_York/,
     /applications are not open yet/,
     /deadlines will be announced in early December 2026/,
-    /full 2027 fee in December/,
     /International applicants must include English-proficiency test scores/,
     /do not specify accepted tests, minimum scores or exemptions/,
     /PSAT, ACT\/SAT and AP scores are not collected or considered/,
@@ -55,8 +54,6 @@ test("SSP distinguishes its future 2027 opening and required international Engli
     /not an accompanying parent's travel/,
     /2026-01-29/,
     /2026-02-19/,
-    /US\$11,800 applies only to 2026/,
-    /2026 Cost and Aid — Historical/,
     /2026 evaluation study and random assignment remain historical only/,
     /AI permission is not inferred/,
     /does not establish that synthetic chemistry replaces cell biology in 2027/,
@@ -67,6 +64,28 @@ test("SSP distinguishes its future 2027 opening and required international Engli
   for (const suffix of ["application/", "fees-financial-aid/", "getting-started/", "faqs/"]) {
     assert.ok(html.includes(`href="https://ssp.org/${suffix}"`));
   }
+  const fee = html.match(/<section\b[^>]*id="cost-aid-2027"[^>]*>[\s\S]*?<\/section>/)?.[0];
+  assert.ok(fee, "SSP must show the published fee in its current-cycle cost section");
+  assert.match(visibleText(fee), /Full 2027 fee/);
+  assert.match(visibleText(fee), /US\$12,200/);
+  assert.match(visibleText(fee), /12,200\s*美元/);
+  assert.match(fee, /href="https:\/\/ssp\.org\/fees-financial-aid\/"/);
+  assert.doesNotMatch(visibleText(fee), /US\$11,800|Not yet published; the organizer says it will be available in December/);
+  const historicalCost = html.match(/<section\b[^>]*id="cost-aid"[^>]*>[\s\S]*?<\/section>/)?.[0];
+  assert.ok(historicalCost, "SSP must retain its 2026 cost history separately");
+  assert.match(visibleText(historicalCost), /2026 Cost and Aid — Historical/);
+  assert.match(visibleText(historicalCost), /US\$11,800/);
+  assert.match(visibleText(historicalCost), /11,800\s*美元/);
+  assert.doesNotMatch(visibleText(historicalCost), /12,200/);
+  const china = html.match(/<section\b[^>]*id="china-path-2027"[^>]*>[\s\S]*?<\/section>/)?.[0];
+  assert.ok(china);
+  assert.match(visibleText(china), /US\$12,200/);
+  assert.match(visibleText(china), /international deadline is unpublished/);
+  const aidCard = html.match(/<article\b[^>]*data-resource-id="ssp-financial-aid-guide"[^>]*>[\s\S]*?<\/article>/)?.[0];
+  assert.ok(aidCard, "SSP must retain the official fee and aid resource card");
+  assert.match(aidCard, /href="https:\/\/ssp\.org\/fees-financial-aid\/"/);
+  assert.match(visibleText(aidCard), /US\$12,200 fee for the 2027 five-week residential program/);
+  assert.doesNotMatch(text, /full 2027 fee in December|the full fee in December/);
   assert.doesNotMatch(text, /2027 application is now open|2027 applications are now open/i);
 });
 
