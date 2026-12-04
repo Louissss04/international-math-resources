@@ -35,7 +35,7 @@ test("SUMaC separates academic recommendations from mandatory credentials and ot
   assert.match(visibleText(card), /Typical admitted backgrounds are not hard thresholds/);
 });
 
-test("SSP distinguishes its 2027 fee, future opening and international English requirements from 2026 history", async () => {
+test("SSP shows the 2027 age requirement, fee, future opening and international deadlines in scope", async () => {
   const html = await renderHtml("/summer/ssp");
   const text = visibleText(html);
   for (const pattern of [
@@ -43,6 +43,8 @@ test("SSP distinguishes its 2027 fee, future opening and international English r
     /America\/New_York/,
     /applications are not open yet/,
     /deadlines will be announced in early December 2026/,
+    /current high-school juniors and at least 16 but under 19 throughout the program/,
+    /Sophomores are ineligible/,
     /International applicants must include English-proficiency test scores/,
     /do not specify accepted tests, minimum scores or exemptions/,
     /PSAT, ACT\/SAT and AP scores are not collected or considered/,
@@ -61,7 +63,7 @@ test("SSP distinguishes its 2027 fee, future opening and international English r
   for (const id of ["application-2027", "cost-aid-2027", "china-path-2027", "ssp-verification-history"]) {
     assert.ok(html.includes(`id="${id}"`), `SSP is missing its ${id} scope`);
   }
-  for (const suffix of ["application/", "fees-financial-aid/", "getting-started/", "faqs/"]) {
+  for (const suffix of ["application/", "fees-financial-aid/", "getting-started/", "faqs/", "biochemistry/"]) {
     assert.ok(html.includes(`href="https://ssp.org/${suffix}"`));
   }
   const fee = html.match(/<section\b[^>]*id="cost-aid-2027"[^>]*>[\s\S]*?<\/section>/)?.[0];
@@ -79,14 +81,34 @@ test("SSP distinguishes its 2027 fee, future opening and international English r
   assert.doesNotMatch(visibleText(historicalCost), /12,200/);
   const china = html.match(/<section\b[^>]*id="china-path-2027"[^>]*>[\s\S]*?<\/section>/)?.[0];
   assert.ok(china);
+  assert.match(visibleText(china), /at least 16 on the first day and still under 19 on the last day/);
+  assert.match(visibleText(china), /Being 15 when applying is not itself disqualifying/);
+  assert.match(visibleText(china), /首日须已满\s*16\s*岁，末日仍须未满\s*19\s*岁/);
   assert.match(visibleText(china), /US\$12,200/);
   assert.match(visibleText(china), /international deadline is unpublished/);
+  const application = html.match(/<section\b[^>]*id="application-2027"[^>]*>[\s\S]*?<\/section>/)?.[0];
+  assert.ok(application);
+  const biochemistry = [...application.matchAll(/<tr\b[^>]*>[\s\S]*?<\/tr>/g)].map(([row]) => row)
+    .find((row) => /Biochemistry deadline months/.test(visibleText(row)));
+  assert.ok(biochemistry, "SSP must identify the timing as specific to Biochemistry");
+  assert.match(visibleText(biochemistry), /January 2027 for international applications and February 2027 for domestic applications, by month only/);
+  assert.match(visibleText(biochemistry), /not extrapolated to other tracks/);
+  assert.match(biochemistry, /href="https:\/\/ssp\.org\/biochemistry\/"/);
+  for (const [id, pattern] of [
+    ["ssp-getting-started", /age 16–18 throughout/],
+    ["ssp-admissions-faq", /at least 16 but under 19 throughout the program/],
+  ]) {
+    const card = html.match(new RegExp(`<article\\b[^>]*data-resource-id="${id}"[^>]*>[\\s\\S]*?<\\/article>`))?.[0];
+    assert.ok(card, `SSP is missing its ${id} resource card`);
+    assert.match(visibleText(card), pattern);
+  }
   const aidCard = html.match(/<article\b[^>]*data-resource-id="ssp-financial-aid-guide"[^>]*>[\s\S]*?<\/article>/)?.[0];
   assert.ok(aidCard, "SSP must retain the official fee and aid resource card");
   assert.match(aidCard, /href="https:\/\/ssp\.org\/fees-financial-aid\/"/);
   assert.match(visibleText(aidCard), /US\$12,200 fee for the 2027 five-week residential program/);
   assert.doesNotMatch(text, /full 2027 fee in December|the full fee in December/);
   assert.doesNotMatch(text, /2027 application is now open|2027 applications are now open/i);
+  assert.doesNotMatch(text, /current high-school juniors and at least 15 but under 19/);
 });
 
 test("AP Calculus AB identifies listed 2026 scoring materials without widening verification to BC or 2027", async () => {
