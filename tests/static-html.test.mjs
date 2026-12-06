@@ -65,7 +65,7 @@ test("static SSP confirms the 2027 age and fee while preserving future-opening, 
   assert.ok(ssp);
   assert.equal(ssp.cycle, "2027");
   assert.equal(ssp.status, "pending");
-  assert.equal(ssp.lastVerified, "2026-12-04");
+  assert.equal(ssp.lastVerified, "2026-12-06");
   assert.ok(ssp.eligibilityTags.includes("age-16-18"));
   assert.ok(!ssp.eligibilityTags.includes("age-15-18"));
   const eligibility = ssp.facts.find((fact) => fact.label.en === "Eligibility");
@@ -100,13 +100,17 @@ test("static SSP confirms the 2027 age and fee while preserving future-opening, 
     assert.equal(historical.status, "historical");
   }
   const application = ssp.sections.find((section) => section.id === "application-2027");
-  const biochemistry = application.tables[0].rows.find((row) => row.cells[0].en === "Biochemistry deadline months");
-  assert.ok(biochemistry);
-  assert.deepEqual(biochemistry.sourceIds, ["ssp-biochemistry-2026"]);
-  assert.match(biochemistry.cells[1].en, /January 2027 for international applications and February 2027 for domestic applications, by month only/);
-  assert.match(biochemistry.cells[1].en, /Exact dates, times and time zones are not stated/);
-  assert.match(biochemistry.cells[1].en, /not extrapolated to other tracks/);
-  assert.match(biochemistry.cells[1].zh, /国际申请\s*2027\s*年\s*1\s*月、本土申请\s*2027\s*年\s*2\s*月/);
+  const deadlineRows = application.tables[0].rows.filter((row) => row.cells[0].en.endsWith("deadline months"));
+  assert.equal(deadlineRows.length, 2);
+  for (const [track, sourceId] of [["Biochemistry", "ssp-biochemistry-2026"], ["Astrophysics", "ssp-astrophysics-2026"]]) {
+    const row = deadlineRows.find((entry) => entry.cells[0].en === `${track} deadline months`);
+    assert.ok(row);
+    assert.deepEqual(row.sourceIds, [sourceId]);
+    assert.match(row.cells[1].en, /January 2027 for international applications and February 2027 for domestic applications, by month only/);
+    assert.match(row.cells[1].en, /Exact dates, times and time zones are not stated/);
+    assert.match(row.cells[1].en, /not extrapolated to other tracks/);
+    assert.match(row.cells[1].zh, /国际申请\s*2027\s*年\s*1\s*月、本土申请\s*2027\s*年\s*2\s*月/);
+  }
   const tests = application.tables[0].rows.find((row) => row.cells[0].en === "2027 standardized and English tests");
   assert.match(tests.cells[1].en, /International applicants must include English-proficiency test scores/);
   assert.match(tests.cells[1].en, /do not specify accepted tests, minimum scores or exemptions/);
@@ -129,6 +133,8 @@ test("static SSP confirms the 2027 age and fee while preserving future-opening, 
   assert.match(china, /Being 15 when applying is not itself disqualifying/);
   assert.match(china, /English-medium schooling is not assumed to grant an exemption/);
   assert.match(china, /international deadline is unpublished/);
+  assert.match(china, /Both the Astrophysics and Biochemistry pages list January 2027 as the international deadline month/);
+  assert.match(china, /should not assume a month-end cutoff or apply that month to other tracks/);
   assert.match(china, /US\$12,200/);
   const track = ssp.facts.find((fact) => fact.label.en === "2027 research-track clarification");
   assert.equal(track.status, "conflict");
@@ -144,13 +150,15 @@ test("static SSP confirms the 2027 age and fee while preserving future-opening, 
   const sourceById = new Map(data.sources.map((source) => [source.id, source]));
   assert.equal(sourceById.get("ssp-aid-2026").verifiedAt, "2026-12-03");
   assert.equal(sourceById.get("ssp-aid-2026").url, "https://ssp.org/fees-financial-aid/");
+  assert.equal(sourceById.get("ssp-astrophysics-2026").verifiedAt, "2026-12-06");
+  assert.equal(sourceById.get("ssp-astrophysics-2026").url, "https://ssp.org/astrophysics/");
   for (const id of ["ssp-faq-2026", "ssp-getting-started-2026", "ssp-biochemistry-2026"]) {
     assert.equal(sourceById.get(id).verifiedAt, "2026-12-04");
   }
   for (const id of ["ssp-home", "ssp-application-2026"]) {
     assert.equal(sourceById.get(id).verifiedAt, "2026-11-30");
   }
-  for (const id of ["ssp-research-tracks", "ssp-astrophysics-2026", "ssp-bacterial-genomics-2026", "ssp-cell-biology-2026", "ssp-evaluation-2026", "ssp-interest-2027"]) {
+  for (const id of ["ssp-research-tracks", "ssp-bacterial-genomics-2026", "ssp-cell-biology-2026", "ssp-evaluation-2026", "ssp-interest-2027"]) {
     assert.equal(sourceById.get(id).verifiedAt, "2026-08-04", `${id} must not inherit a date from an unread source`);
   }
   const html = await readRoute("/summer/ssp", data);
@@ -159,6 +167,7 @@ test("static SSP confirms the 2027 age and fee while preserving future-opening, 
   assert.match(visibleText(html), /International applicants must include English-proficiency test scores/);
   assert.match(visibleText(html), /current high-school juniors and at least 16 but under 19 throughout the program/);
   assert.match(visibleText(html), /Biochemistry deadline months/);
+  assert.match(visibleText(html), /Astrophysics deadline months/);
   assert.doesNotMatch(visibleText(html), /current high-school juniors and at least 15 but under 19/);
   assert.match(visibleText(html), /US\$12,200/);
   assert.match(visibleText(html), /2026 Cost and Aid — Historical/);
@@ -597,19 +606,56 @@ test("static AP China warnings distinguish the elapsed original deadline from a 
   assert.notEqual(sourceById.get("ap-china-student-handbook-2027").verifiedAt, "2026-11-09");
 });
 
-test("static MTFC preserves PST cutoff precision without widening eligibility or AI permission", async () => {
+test("static MTFC confirms submission deadlines without widening eligibility or AI permission", async () => {
   const data = await loadStaticData();
   const mtfc = data.projects.find((project) => project.id === "modeling-the-future-challenge");
-  assert.equal(mtfc.lastVerified, "2026-11-05");
+  assert.equal(mtfc.lastVerified, "2026-12-06");
+  for (const [id, day] of [
+    ["mtfc-scenario-due-2026", "2026-12-07"],
+    ["mtfc-project-report-due-2027", "2027-03-01"],
+    ["mtfc-finals-materials-due-2027", "2027-04-05"],
+  ]) {
+    const submission = mtfc.dates.find((date) => date.id === id);
+    assert.ok(submission, `missing MTFC deadline ${id}`);
+    assert.equal(submission.date, day);
+    assert.equal(submission.time, "12:00");
+    assert.equal(submission.timezone, "America/Los_Angeles");
+    assert.equal(submission.status, "confirmed");
+    assert.ok(submission.sourceIds.includes("mtfc-rules-2026-27"));
+    assert.ok(submission.sourceIds.includes("mtfc-timeline-2026-27"));
+  }
   const deadline = mtfc.dates.find((date) => date.id === "mtfc-registration-close-2026");
   assert.equal(deadline.date, "2026-11-08");
-  assert.equal(deadline.time, "23:59");
-  assert.equal(deadline.timezone, "America/Los_Angeles");
+  assert.equal(deadline.time, undefined);
+  assert.equal(deadline.timezone, undefined);
+  assert.equal(deadline.status, "conflict");
   assert.ok(deadline.sourceIds.includes("mtfc-registration-current"));
   assert.ok(deadline.sourceIds.includes("mtfc-ics-entry-2026-27"));
-  assert.match(deadline.note.en, /November 9 at 15:59 in Beijing/);
-  assert.match(deadline.note.en, /not an extension/);
+  assert.match(deadline.note.en, /November 8 at 23:59 Pacific/);
+  assert.match(deadline.note.en, /November 7 at 23:59 PST/);
+  assert.match(deadline.note.en, /Both show registration is closed/);
+  assert.match(deadline.note.en, /does not establish the actual closure time/);
   const sourceById = new Map(data.sources.map((source) => [source.id, source]));
+  for (const id of ["mtfc-rules-2026-27", "mtfc-registration-current", "mtfc-ics-entry-2026-27"]) {
+    assert.equal(sourceById.get(id).verifiedAt, "2026-12-06");
+  }
+  assert.equal(sourceById.get("mtfc-timeline-2026-27").verifiedAt, "2026-08-25");
+  const scenario = mtfc.sections.find((section) => section.id === "scenario-submission-2026-27");
+  assert.ok(scenario);
+  const scenarioTable = scenario.tables[0];
+  for (const [label, statement] of [
+    ["Closing time and team roster", /December 7, 2026 at noon Pacific, or December 8 at 04:00 in Beijing.*all team members must be registered and listed/],
+    ["Scenario Quest Response", /electronically in ICS as a PDF or Microsoft Word document.*do not allow late Scenario Quest submissions/],
+    ["Project Proposal", /require a Project Proposal; if the team advances, its later topic need not match that proposal/],
+    ["Waivers", /Each team member and the team coach must submit a completed waiver form.*ICS Dashboard/],
+  ]) {
+    const row = scenarioTable.rows.find((entry) => entry.cells[0].en === label);
+    assert.ok(row, `missing MTFC checklist row ${label}`);
+    assert.match(row.cells[1].en, statement);
+    assert.ok(row.sourceIds.includes("mtfc-rules-2026-27"));
+  }
+  assert.match(scenarioTable.note.en, /applies only to eligible registered teams/);
+  assert.match(scenarioTable.note.en, /No ICS account was accessed/);
   const current = sourceById.get("mtfc-process-guide-2026");
   const historical = sourceById.get("mtfc-process-guide");
   assert.equal(current.url, "https://www.mtfchallenge.org/wp-content/uploads/2026/09/Actuarial-Process-Guide-2026.pdf");
@@ -634,6 +680,10 @@ test("static MTFC preserves PST cutoff precision without widening eligibility or
   ]) assert.match(aiText, pattern);
   const html = await readRoute("/modeling/modeling-the-future-challenge", data);
   const text = visibleText(html);
+  assert.match(html, /id="scenario-submission-2026-27"/);
+  assert.match(text, /Submit the Scenario Quest Response electronically in ICS as a PDF or Microsoft Word document/);
+  assert.match(text, /Each team member and the team coach must submit a completed waiver form/);
+  assert.match(text, /December 8 at 04:00 in Beijing/);
   assert.match(html, /data-resource-id="mtfc-actuarial-process-guide-current-resource"/);
   assert.match(html, /data-resource-id="mtfc-actuarial-process-guide-resource"/);
   assert.match(text, /account-only tasks are not presented as a public paper archive/);

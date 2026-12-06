@@ -63,7 +63,7 @@ test("SSP shows the 2027 age requirement, fee, future opening and international 
   for (const id of ["application-2027", "cost-aid-2027", "china-path-2027", "ssp-verification-history"]) {
     assert.ok(html.includes(`id="${id}"`), `SSP is missing its ${id} scope`);
   }
-  for (const suffix of ["application/", "fees-financial-aid/", "getting-started/", "faqs/", "biochemistry/"]) {
+  for (const suffix of ["application/", "fees-financial-aid/", "getting-started/", "faqs/", "biochemistry/", "astrophysics/"]) {
     assert.ok(html.includes(`href="https://ssp.org/${suffix}"`));
   }
   const fee = html.match(/<section\b[^>]*id="cost-aid-2027"[^>]*>[\s\S]*?<\/section>/)?.[0];
@@ -86,14 +86,20 @@ test("SSP shows the 2027 age requirement, fee, future opening and international 
   assert.match(visibleText(china), /首日须已满\s*16\s*岁，末日仍须未满\s*19\s*岁/);
   assert.match(visibleText(china), /US\$12,200/);
   assert.match(visibleText(china), /international deadline is unpublished/);
+  assert.match(visibleText(china), /Both the Astrophysics and Biochemistry pages list January 2027 as the international deadline month/);
+  assert.match(visibleText(china), /should not assume a month-end cutoff or apply that month to other tracks/);
   const application = html.match(/<section\b[^>]*id="application-2027"[^>]*>[\s\S]*?<\/section>/)?.[0];
   assert.ok(application);
-  const biochemistry = [...application.matchAll(/<tr\b[^>]*>[\s\S]*?<\/tr>/g)].map(([row]) => row)
-    .find((row) => /Biochemistry deadline months/.test(visibleText(row)));
-  assert.ok(biochemistry, "SSP must identify the timing as specific to Biochemistry");
-  assert.match(visibleText(biochemistry), /January 2027 for international applications and February 2027 for domestic applications, by month only/);
-  assert.match(visibleText(biochemistry), /not extrapolated to other tracks/);
-  assert.match(biochemistry, /href="https:\/\/ssp\.org\/biochemistry\/"/);
+  const deadlineRows = [...application.matchAll(/<tr\b[^>]*>[\s\S]*?<\/tr>/g)].map(([row]) => row)
+    .filter((row) => visibleText(row).includes("deadline months"));
+  assert.equal(deadlineRows.length, 2, "month-only timing is verified for just two tracks");
+  for (const [track, slug] of [["Biochemistry", "biochemistry"], ["Astrophysics", "astrophysics"]]) {
+    const row = deadlineRows.find((entry) => visibleText(entry).includes(`${track} deadline months`));
+    assert.ok(row, `SSP must scope the timing to ${track}`);
+    assert.match(visibleText(row), /January 2027 for international applications and February 2027 for domestic applications, by month only/);
+    assert.match(visibleText(row), /not extrapolated to other tracks/);
+    assert.ok(row.includes(`href="https://ssp.org/${slug}/"`));
+  }
   for (const [id, pattern] of [
     ["ssp-getting-started", /age 16–18 throughout/],
     ["ssp-admissions-faq", /at least 16 but under 19 throughout the program/],
@@ -352,13 +358,14 @@ test("AP China pages retire the open-registration warning after the original Nov
   }
 });
 
-test("MTFC distinguishes the precise closing time, account-only scenarios, and current versus historical guides", async () => {
+test("MTFC distinguishes Scenario Phase submissions, historical registration, and eligibility boundaries", async () => {
   const html = await renderHtml("/modeling/modeling-the-future-challenge");
   const text = visibleText(html);
   for (const pattern of [
-    /November 8 at 23:59 PST \(UTC−08:00\)/,
-    /November 9 at 15:59 in Beijing/,
-    /not an extension/,
+    /November 8 at 23:59 Pacific/,
+    /November 7 at 23:59 PST/,
+    /Both show registration is closed/,
+    /not an extension or reopened registration/,
     /Challenge Scenarios through the ICS account after registration/,
     /no account or current challenge content was accessed in this check/,
     /account-only tasks are not presented as a public paper archive/,
@@ -368,6 +375,21 @@ test("MTFC distinguishes the precise closing time, account-only scenarios, and c
     /metadata still names 2024/,
   ]) assert.match(text, pattern);
   assert.match(html, /competitionsciences\.org\/competitions\/2026-27-mtfc\//);
+  const scenario = html.match(/<section\b[^>]*id="scenario-submission-2026-27"[^>]*>[\s\S]*?<\/section>/)?.[0];
+  assert.ok(scenario, "MTFC must expose its Scenario Phase submission guidance");
+  assert.match(scenario, /href="https:\/\/www\.mtfchallenge\.org\/rules-and-eligibility\/"/);
+  for (const pattern of [
+    /December 7, 2026 at noon Pacific, or December 8 at 04:00 in Beijing/,
+    /all team members must be registered and listed on the Scenario Phase submission form in ICS/,
+    /Submit the Scenario Quest Response electronically in ICS as a PDF or Microsoft Word document/,
+    /do not allow late Scenario Quest submissions/,
+    /require a Project Proposal/,
+    /Each team member and the team coach must submit a completed waiver form/,
+    /applies only to eligible registered teams/,
+    /No ICS account was accessed/,
+  ]) {
+    assert.match(visibleText(scenario), pattern);
+  }
   const current = html.match(/<article\b[^>]*data-resource-id="mtfc-actuarial-process-guide-current-resource"[^>]*>[\s\S]*?<\/article>/)?.[0];
   const historical = html.match(/<article\b[^>]*data-resource-id="mtfc-actuarial-process-guide-resource"[^>]*>[\s\S]*?<\/article>/)?.[0];
   assert.ok(current, "missing current official guide resource");
@@ -385,10 +407,16 @@ test("MTFC distinguishes the precise closing time, account-only scenarios, and c
     /This does not relax the prohibitions/,
   ]) assert.match(visibleText(ai), pattern);
   const calendar = await renderHtml("/calendar");
+  const scenarioDeadline = calendar.match(/<article\b[^>]*data-event-id="mtfc-scenario-due-2026"[^>]*>[\s\S]*?<\/article>/)?.[0];
+  assert.ok(scenarioDeadline, "missing MTFC Scenario Phase calendar event");
+  assert.match(visibleText(scenarioDeadline), /12:00/);
+  assert.match(visibleText(scenarioDeadline), /04:00/);
   const deadline = calendar.match(/<article\b[^>]*data-event-id="mtfc-registration-close-2026"[^>]*>[\s\S]*?<\/article>/)?.[0];
   assert.ok(deadline, "missing MTFC registration deadline calendar event");
-  assert.match(visibleText(deadline), /23:59/);
-  assert.match(visibleText(deadline), /November 9 at 15:59 in Beijing/);
+  assert.match(visibleText(deadline), /Registration closed \(historical; sources disagree\)/);
+  assert.match(visibleText(deadline), /November 8 at 23:59 Pacific/);
+  assert.match(visibleText(deadline), /November 7 at 23:59 PST/);
+  assert.match(visibleText(deadline), /does not establish the actual closure time/);
   const gaimme = await renderHtml("/modeling/gaimme-school-modeling-project");
   assert.match(gaimme, /data-resource-id="mtfc-actuarial-process-guide-resource"/);
   assert.doesNotMatch(gaimme, /data-resource-id="mtfc-actuarial-process-guide-current-resource"/);

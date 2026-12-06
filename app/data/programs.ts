@@ -826,12 +826,13 @@ export const programSources: SourceRecord[] = [
   },
   {
     id: "ssp-astrophysics-2026",
-    label: t("SSP 2026 天体物理方向", "SSP 2026 Astrophysics Track"),
+    label: t("SSP 天体物理方向与 2026 项目历史", "SSP Astrophysics Track and 2026 Program History"),
     owner: t("SSP International", "SSP International"),
     url: "https://ssp.org/astrophysics/",
     kind: "official",
-    verifiedAt: VERIFIED_AT,
-    appliesTo: "SSP 2026 Astrophysics",
+    verifiedAt: "2026-12-06",
+    appliesTo: "SSP Astrophysics eligibility, 2027 deadline months only, and 2026 campus and project history",
+    note: t("天体物理方向页已列 2027 国际生 1 月、本土生 2 月截止，但没有具体日期或时间；校区和小行星轨道研究任务明确为 2026 历史。", "The Astrophysics page lists January international and February domestic deadline months for 2027, without exact dates or times. Its campus list and asteroid-orbit research project are explicitly 2026 history."),
   },
   {
     id: "ssp-biochemistry-2026",
@@ -2095,7 +2096,7 @@ export const programProjects: ProjectRecord[] = [
     costBand: "high",
     status: "pending",
     cycle: "2027",
-    lastVerified: "2026-12-04",
+    lastVerified: "2026-12-06",
     alerts: [{
       title: t("2027 项目全程须满 16 岁、未满 19 岁", "2027 age eligibility: at least 16 and under 19 throughout"),
       body: t("准备页与招生问答一致：申请时须为高中 11 年级在读；年龄按项目全程判断，不按提交申请当天判断。到项目首日仍未满 16 岁，或在项目期间满 19 岁，均不满足现行要求。", "Both Getting Started and the admissions FAQ require current high-school juniors. Age is assessed throughout the program, not when applying. Students who are still under 16 on the first day or turn 19 during the program do not meet the current requirement."),
@@ -2143,6 +2144,7 @@ export const programProjects: ProjectRecord[] = [
           rows: [
             { cells: [t("开放与截止", "Opening and deadline"), t("2027 年 1 月 4 日 10:00 美东时间开放；截止日将于 2026 年 12 月上旬公布。", "Opens January 4, 2027 at 10:00 am Eastern Time; deadlines will be announced in early December 2026.")], sourceIds: ["ssp-application-2026", "ssp-getting-started-2026"] },
             { cells: [t("生物化学方向截止月份", "Biochemistry deadline months"), t("生物化学页仅列月份：国际申请 2027 年 1 月、本土申请 2027 年 2 月；未给具体日期、时间或时区，不能推广至其他方向。", "The Biochemistry page lists January 2027 for international applications and February 2027 for domestic applications, by month only. Exact dates, times and time zones are not stated, and these months are not extrapolated to other tracks.")], sourceIds: ["ssp-biochemistry-2026"] },
+            { cells: [t("天体物理方向截止月份", "Astrophysics deadline months"), t("天体物理页仅列月份：国际申请 2027 年 1 月、本土申请 2027 年 2 月；未给具体日期、时间或时区，不能推广至其他方向。", "The Astrophysics page lists January 2027 for international applications and February 2027 for domestic applications, by month only. Exact dates, times and time zones are not stated, and these months are not extrapolated to other tracks.")], sourceIds: ["ssp-astrophysics-2026"] },
             { cells: [t("结果与项目开始", "Decisions and program start"), t("申请页给出 2027 年 3–4 月通知结果、6 月中旬开始项目；没有确切校区日程，不造具体日期。", "The application page gives March–April 2027 decisions and a mid-June program start, not exact site dates.")], sourceIds: ["ssp-application-2026"] },
             { cells: [t("正式课程先修", "Formal course prerequisites"), t("可在申请时仍修读所需课程，但须最迟在 6 月开营前完成并取得正式学分与成绩；官网没有给统一的月内具体日期。不要求 AP 或高级课程，自学不替代。当前准备页列天体物理、生物化学、细菌基因组和细胞生物先修，但方向名单仍须结合官网表述差异确认。", "Required courses may still be in progress when applying but must be completed for formal credit and a grade by June and before the program begins; no universal day within June is given. AP or advanced classes are not required, and self-study does not substitute. The current preparation page lists astrophysics, biochemistry, bacterial genomics and cell-biology prerequisites, while the final track lineup still requires clarification of differing official wording.")], sourceIds: ["ssp-getting-started-2026", "ssp-faq-2026"] },
             { cells: [t("生物化学方向的代数准备", "Algebra preparation for Biochemistry"), t("高中生物与化学须为有正式学分及成绩的课程。准备页的先修表还列扎实的代数能力，方向页称其为强烈建议；两页均未列单独的代数课程名称，不自行添加课程门槛。", "High-school biology and chemistry must be taken for credit and a grade. Getting Started also lists strong algebra skills in its prerequisites table, while the track page highly recommends them. Neither page names a separate required algebra course.")], sourceIds: ["ssp-getting-started-2026", "ssp-biochemistry-2026"] },
@@ -2174,6 +2176,7 @@ export const programProjects: ProjectRecord[] = [
           t("在中国或其他美国境外地区上学，或者不是美国公民／永久居民，即属于国际申请者；在美交换且非美国公民／永久居民者也按国际生处理。", "Students are international if they attend school outside the U.S. or are not U.S. citizens/permanent residents; non-citizen/non-permanent-resident exchange students in the U.S. are also international."),
           t("先按拟参加校区的项目首末日核对出生日期：首日须已满 16 岁，末日仍须未满 19 岁。确切校区日程未定，不因申请时尚在 15 岁就判定不合格，也不要假定开营时仍为 15 岁可参加。", "Check age against the assigned site's program dates: you must be at least 16 on the first day and still under 19 on the last day. Exact site schedules are pending. Being 15 when applying is not itself disqualifying, but being 15 when the program starts is."),
           t("按官网未来开放安排使用正式在线申请；现有意向登记仅提供提醒，不是已提交正式申请，也不是录取或名额保证。2027 国际确切截止待公布，不沿用 2026 较早截止。", "Use the official online application when it opens. The interest form provides reminders, not a formal submitted application, admission or a guaranteed place. The exact 2027 international deadline is unpublished and the earlier 2026 cutoff is not reused."),
+          t("天体物理与生物化学方向页均列 2027 年 1 月为国际申请截止月份。考虑这两个方向的中国学生可据此提前准备，但不可把月底当作截止日，也不能推及其他方向。", "Both the Astrophysics and Biochemistry pages list January 2027 as the international deadline month. Applicants in China considering these tracks can prepare accordingly, but should not assume a month-end cutoff or apply that month to other tracks."),
           t("提前准备本校数学／科学教师推荐、正式课程记录及英语能力考试成绩；英语考试种类、最低分与豁免须向项目确认，不能将“英语授课学校”自行视为免交。", "Prepare a school mathematics/science recommendation, formal coursework records and English-proficiency test scores. Confirm accepted English tests, score minima and exemptions with the program; English-medium schooling is not assumed to grant an exemption."),
           t("预算以 12,200 美元的 2027 全额项目费为准。录取后，家长或监护人可申请按需资助并提交财税文件英文翻译，可同时申请学生本人必要旅费；项目不承担陪同家长或监护人的旅费。", "Use US$12,200 as the published 2027 program fee before aid. After admission, a parent or guardian may request need-based aid with English translations of financial documents, including a request for the student's necessary travel; travel for accompanying parents or guardians is not covered."),
         ],
@@ -2253,6 +2256,7 @@ export const programProjects: ProjectRecord[] = [
         id: "ssp-verification-history",
         title: t("周期与核验记录", "Cycle and Verification Record"),
         paragraphs: [
+          t("2026 年 12 月 6 日：已读天体物理方向页，与此前生物化学方向页一致，分别给出 2027 国际申请 1 月、本土申请 2 月的截止月份。两者均未列具体日、时间或时区；主申请页仍未确认确切截止，2026 校区、日期和研究任务继续留作历史。", "6 December 2026: the Astrophysics page, like the previously checked Biochemistry page, lists January for international and February for domestic 2027 application deadlines. Neither gives an exact day, time or time zone. The main application page still does not confirm exact deadlines, and 2026 campuses, dates and research projects remain historical."),
           t("2026 年 12 月 4 日：依据 2027 准备页、当前招生问答与生物化学方向页，将站内参加时最低年龄从 15 岁更正为 16 岁，仍须全程未满 19 岁。生物化学方向页已列国际／本土截止月份，申请页未给确切日期；不沿用 2026 截止，也不把该方向所列月份推广到其他方向。", "4 December 2026: the 2027 preparation page, current FAQ and Biochemistry page support correcting this site's minimum program age from 15 to 16, with students still required to be under 19 throughout. Biochemistry lists international and domestic deadline months, but the application page has no exact current deadlines. Prior 2026 cutoffs are not reused, and the Biochemistry months are not extrapolated to other tracks."),
           t("2026 年 12 月 3 日：官网费用页已确认 2027 全额项目费为 12,200 美元，并继续说明录取后的国际生资助路径。11,800 美元仅是 2026 历史费用。申请页仍未列当届截止；本次重读的评估研究页只说明 2026 年，不证明 2027 沿用随机分配。", "3 December 2026: the official fee page confirms the full 2027 program fee of US$12,200 and retains post-admission aid guidance for international students. US$11,800 applies only to 2026. The application page still lists no current-cycle deadline; the evaluation page reread this round describes 2026 only and does not establish random assignment for 2027."),
           t("2026 年 11 月 30 日：将此前“2027 仅有意向登记、开放日未公布”补充为已公布未来正式开放时间；保留尚未公布的截止、费用和确切校区日程。新增 2027 国际生英语能力考试成绩必交说明；2026 可交英语证明、旧截止、11,800 美元费用和随机分配均留作历史，不据此宣称主办方当天修改政策。", "30 November 2026: replaced the earlier interest-form-only/unpublished-opening description with the announced future formal opening, while retaining unpublished deadlines, the full fee and exact site dates. Added the 2027 requirement for international English-proficiency test scores. The 2026 optional-evidence wording, old deadlines, US$11,800 fee and random assignment remain historical; the check date is not claimed as a same-day policy change."),
