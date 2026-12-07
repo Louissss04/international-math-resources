@@ -65,7 +65,7 @@ test("static SSP confirms the 2027 age and fee while preserving future-opening, 
   assert.ok(ssp);
   assert.equal(ssp.cycle, "2027");
   assert.equal(ssp.status, "pending");
-  assert.equal(ssp.lastVerified, "2026-12-06");
+  assert.equal(ssp.lastVerified, "2026-12-07");
   assert.ok(ssp.eligibilityTags.includes("age-16-18"));
   assert.ok(!ssp.eligibilityTags.includes("age-15-18"));
   const eligibility = ssp.facts.find((fact) => fact.label.en === "Eligibility");
@@ -101,8 +101,8 @@ test("static SSP confirms the 2027 age and fee while preserving future-opening, 
   }
   const application = ssp.sections.find((section) => section.id === "application-2027");
   const deadlineRows = application.tables[0].rows.filter((row) => row.cells[0].en.endsWith("deadline months"));
-  assert.equal(deadlineRows.length, 2);
-  for (const [track, sourceId] of [["Biochemistry", "ssp-biochemistry-2026"], ["Astrophysics", "ssp-astrophysics-2026"]]) {
+  assert.equal(deadlineRows.length, 3);
+  for (const [track, sourceId] of [["Biochemistry", "ssp-biochemistry-2026"], ["Astrophysics", "ssp-astrophysics-2026"], ["Bacterial Genomics", "ssp-bacterial-genomics-2026"]]) {
     const row = deadlineRows.find((entry) => entry.cells[0].en === `${track} deadline months`);
     assert.ok(row);
     assert.deepEqual(row.sourceIds, [sourceId]);
@@ -133,7 +133,7 @@ test("static SSP confirms the 2027 age and fee while preserving future-opening, 
   assert.match(china, /Being 15 when applying is not itself disqualifying/);
   assert.match(china, /English-medium schooling is not assumed to grant an exemption/);
   assert.match(china, /international deadline is unpublished/);
-  assert.match(china, /Both the Astrophysics and Biochemistry pages list January 2027 as the international deadline month/);
+  assert.match(china, /The Astrophysics, Biochemistry and Bacterial Genomics pages list January 2027 as the international deadline month/);
   assert.match(china, /should not assume a month-end cutoff or apply that month to other tracks/);
   assert.match(china, /US\$12,200/);
   const track = ssp.facts.find((fact) => fact.label.en === "2027 research-track clarification");
@@ -152,13 +152,15 @@ test("static SSP confirms the 2027 age and fee while preserving future-opening, 
   assert.equal(sourceById.get("ssp-aid-2026").url, "https://ssp.org/fees-financial-aid/");
   assert.equal(sourceById.get("ssp-astrophysics-2026").verifiedAt, "2026-12-06");
   assert.equal(sourceById.get("ssp-astrophysics-2026").url, "https://ssp.org/astrophysics/");
+  assert.equal(sourceById.get("ssp-bacterial-genomics-2026").verifiedAt, "2026-12-07");
+  assert.equal(sourceById.get("ssp-bacterial-genomics-2026").url, "https://ssp.org/bacterial-genomics/");
   for (const id of ["ssp-faq-2026", "ssp-getting-started-2026", "ssp-biochemistry-2026"]) {
     assert.equal(sourceById.get(id).verifiedAt, "2026-12-04");
   }
   for (const id of ["ssp-home", "ssp-application-2026"]) {
     assert.equal(sourceById.get(id).verifiedAt, "2026-11-30");
   }
-  for (const id of ["ssp-research-tracks", "ssp-bacterial-genomics-2026", "ssp-cell-biology-2026", "ssp-evaluation-2026", "ssp-interest-2027"]) {
+  for (const id of ["ssp-research-tracks", "ssp-cell-biology-2026", "ssp-evaluation-2026", "ssp-interest-2027"]) {
     assert.equal(sourceById.get(id).verifiedAt, "2026-08-04", `${id} must not inherit a date from an unread source`);
   }
   const html = await readRoute("/summer/ssp", data);
@@ -168,6 +170,7 @@ test("static SSP confirms the 2027 age and fee while preserving future-opening, 
   assert.match(visibleText(html), /current high-school juniors and at least 16 but under 19 throughout the program/);
   assert.match(visibleText(html), /Biochemistry deadline months/);
   assert.match(visibleText(html), /Astrophysics deadline months/);
+  assert.match(visibleText(html), /Bacterial Genomics deadline months/);
   assert.doesNotMatch(visibleText(html), /current high-school juniors and at least 15 but under 19/);
   assert.match(visibleText(html), /US\$12,200/);
   assert.match(visibleText(html), /2026 Cost and Aid — Historical/);

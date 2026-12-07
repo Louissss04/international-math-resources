@@ -86,14 +86,14 @@ test("SSP shows the 2027 age requirement, fee, future opening and international 
   assert.match(visibleText(china), /首日须已满\s*16\s*岁，末日仍须未满\s*19\s*岁/);
   assert.match(visibleText(china), /US\$12,200/);
   assert.match(visibleText(china), /international deadline is unpublished/);
-  assert.match(visibleText(china), /Both the Astrophysics and Biochemistry pages list January 2027 as the international deadline month/);
+  assert.match(visibleText(china), /The Astrophysics, Biochemistry and Bacterial Genomics pages list January 2027 as the international deadline month/);
   assert.match(visibleText(china), /should not assume a month-end cutoff or apply that month to other tracks/);
   const application = html.match(/<section\b[^>]*id="application-2027"[^>]*>[\s\S]*?<\/section>/)?.[0];
   assert.ok(application);
   const deadlineRows = [...application.matchAll(/<tr\b[^>]*>[\s\S]*?<\/tr>/g)].map(([row]) => row)
     .filter((row) => visibleText(row).includes("deadline months"));
-  assert.equal(deadlineRows.length, 2, "month-only timing is verified for just two tracks");
-  for (const [track, slug] of [["Biochemistry", "biochemistry"], ["Astrophysics", "astrophysics"]]) {
+  assert.equal(deadlineRows.length, 3, "month-only timing is verified for just three tracks");
+  for (const [track, slug] of [["Biochemistry", "biochemistry"], ["Astrophysics", "astrophysics"], ["Bacterial Genomics", "bacterial-genomics"]]) {
     const row = deadlineRows.find((entry) => visibleText(entry).includes(`${track} deadline months`));
     assert.ok(row, `SSP must scope the timing to ${track}`);
     assert.match(visibleText(row), /January 2027 for international applications and February 2027 for domestic applications, by month only/);
