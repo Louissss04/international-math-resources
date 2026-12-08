@@ -65,7 +65,7 @@ test("static SSP confirms the 2027 age and fee while preserving future-opening, 
   assert.ok(ssp);
   assert.equal(ssp.cycle, "2027");
   assert.equal(ssp.status, "pending");
-  assert.equal(ssp.lastVerified, "2026-12-07");
+  assert.equal(ssp.lastVerified, "2026-12-08");
   assert.ok(ssp.eligibilityTags.includes("age-16-18"));
   assert.ok(!ssp.eligibilityTags.includes("age-15-18"));
   const eligibility = ssp.facts.find((fact) => fact.label.en === "Eligibility");
@@ -111,6 +111,13 @@ test("static SSP confirms the 2027 age and fee while preserving future-opening, 
     assert.match(row.cells[1].en, /not extrapolated to other tracks/);
     assert.match(row.cells[1].zh, /国际申请\s*2027\s*年\s*1\s*月、本土申请\s*2027\s*年\s*2\s*月/);
   }
+  const cellBiology = application.tables[0].rows.find((row) => row.cells[0].en === "Cell Biology deadline months — provisional");
+  assert.ok(cellBiology);
+  assert.equal(cellBiology.status, "conflict");
+  assert.deepEqual(cellBiology.sourceIds, ["ssp-cell-biology-2026", "ssp-home"]);
+  assert.match(cellBiology.cells[1].en, /January 2027 for international applications and February 2027 for domestic applications, by month only/);
+  assert.match(cellBiology.cells[1].en, /confirm that Cell Biology is offered in 2027/);
+  assert.match(cellBiology.cells[1].zh, /先确认\s*2027\s*是否开设细胞生物方向/);
   const tests = application.tables[0].rows.find((row) => row.cells[0].en === "2027 standardized and English tests");
   assert.match(tests.cells[1].en, /International applicants must include English-proficiency test scores/);
   assert.match(tests.cells[1].en, /do not specify accepted tests, minimum scores or exemptions/);
@@ -134,6 +141,7 @@ test("static SSP confirms the 2027 age and fee while preserving future-opening, 
   assert.match(china, /English-medium schooling is not assumed to grant an exemption/);
   assert.match(china, /international deadline is unpublished/);
   assert.match(china, /The Astrophysics, Biochemistry and Bacterial Genomics pages list January 2027 as the international deadline month/);
+  assert.match(china, /The Cell Biology page also lists January 2027, but applicants in China considering it should first confirm that the track is offered/);
   assert.match(china, /should not assume a month-end cutoff or apply that month to other tracks/);
   assert.match(china, /US\$12,200/);
   const track = ssp.facts.find((fact) => fact.label.en === "2027 research-track clarification");
@@ -154,13 +162,15 @@ test("static SSP confirms the 2027 age and fee while preserving future-opening, 
   assert.equal(sourceById.get("ssp-astrophysics-2026").url, "https://ssp.org/astrophysics/");
   assert.equal(sourceById.get("ssp-bacterial-genomics-2026").verifiedAt, "2026-12-07");
   assert.equal(sourceById.get("ssp-bacterial-genomics-2026").url, "https://ssp.org/bacterial-genomics/");
+  assert.equal(sourceById.get("ssp-cell-biology-2026").verifiedAt, "2026-12-08");
+  assert.equal(sourceById.get("ssp-cell-biology-2026").url, "https://ssp.org/cell-biology/");
   for (const id of ["ssp-faq-2026", "ssp-getting-started-2026", "ssp-biochemistry-2026"]) {
     assert.equal(sourceById.get(id).verifiedAt, "2026-12-04");
   }
   for (const id of ["ssp-home", "ssp-application-2026"]) {
     assert.equal(sourceById.get(id).verifiedAt, "2026-11-30");
   }
-  for (const id of ["ssp-research-tracks", "ssp-cell-biology-2026", "ssp-evaluation-2026", "ssp-interest-2027"]) {
+  for (const id of ["ssp-research-tracks", "ssp-evaluation-2026", "ssp-interest-2027"]) {
     assert.equal(sourceById.get(id).verifiedAt, "2026-08-04", `${id} must not inherit a date from an unread source`);
   }
   const html = await readRoute("/summer/ssp", data);
@@ -171,6 +181,7 @@ test("static SSP confirms the 2027 age and fee while preserving future-opening, 
   assert.match(visibleText(html), /Biochemistry deadline months/);
   assert.match(visibleText(html), /Astrophysics deadline months/);
   assert.match(visibleText(html), /Bacterial Genomics deadline months/);
+  assert.match(visibleText(html), /Cell Biology deadline months — provisional/);
   assert.doesNotMatch(visibleText(html), /current high-school juniors and at least 15 but under 19/);
   assert.match(visibleText(html), /US\$12,200/);
   assert.match(visibleText(html), /2026 Cost and Aid — Historical/);
@@ -415,10 +426,10 @@ test("static PRIMES preserves elapsed dates and routes withdrawn materials to cu
   assert.match(text, /old PDF.*not reverified|has not reverified the file/);
 });
 
-test("static CMO preserves the dated 2026 roster notice and ended review window without inferring contest dates", async () => {
+test("static CMO separates the 2026 final awards, October review, and still-unverified contest dates", async () => {
   const data = await loadStaticData();
   const cmo = data.projects.find((project) => project.id === "cmo");
-  assert.equal(cmo.lastVerified, "2026-11-23");
+  assert.equal(cmo.lastVerified, "2026-12-08");
   const sourceById = new Map(data.sources.map((source) => [source.id, source]));
   const source = sourceById.get("cms-cmo");
   assert.equal(source.url, "https://www.cms.org.cn/competition/NationalMiddleSchoolMathematicsWinterCamp.html");
@@ -448,8 +459,22 @@ test("static CMO preserves the dated 2026 roster notice and ended review window 
   assert.equal(review.timezone, undefined);
   assert.deepEqual(review.sourceIds, [notice.id]);
   assert.match(review.note.en, /student's own script already submitted by the regional committee for national review/);
+  const awards = sourceById.get("cms-cmo-2026-awards");
+  assert.equal(awards.url, "https://www.cms.org.cn/upload/file/2026/1205/1796472569_f9488c86796ac05d.xlsx");
+  assert.equal(awards.verifiedAt, "2026-12-08");
+  assert.match(awards.note.en, /706 award entries: 259 First Prize, 301 Second Prize and 146 Third Prize/);
+  assert.match(awards.note.en, /does not give individual raw scores, award cutoffs, contest dates, a host location or a national training-team roster/);
+  const awardRelease = dates.get("cmo-2026-awards-published");
+  assert.equal(awardRelease.date, "2026-12-04");
+  assert.equal(awardRelease.status, "confirmed");
+  assert.equal(awardRelease.time, undefined);
+  assert.ok(awardRelease.sourceIds.includes(awards.id));
+  assert.ok(cmo.sourceIds.includes(awards.id));
   const html = await readRoute("/competitions/cmo", data);
   const text = visibleText(html);
+  assert.ok(html.includes(`href="${awards.url}"`));
+  assert.match(text, /一等奖 259 条、二等奖 301 条、三等奖 146 条/);
+  assert.match(text, /Award counts and row order cannot establish score cutoffs/);
   assert.match(html, /href="https:\/\/www\.cms\.org\.cn\/competition\/NationalMiddleSchoolMathematicsWinterCamp\.html"/);
   assert.doesNotMatch(html, /href="https:\/\/www\.cms\.org\.cn\/Home\/comp\/comp\/cid\/13\.html"/);
   assert.match(text, /a broken link does not establish event cancellation/);

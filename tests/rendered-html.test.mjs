@@ -87,11 +87,12 @@ test("SSP shows the 2027 age requirement, fee, future opening and international 
   assert.match(visibleText(china), /US\$12,200/);
   assert.match(visibleText(china), /international deadline is unpublished/);
   assert.match(visibleText(china), /The Astrophysics, Biochemistry and Bacterial Genomics pages list January 2027 as the international deadline month/);
+  assert.match(visibleText(china), /The Cell Biology page also lists January 2027, but applicants in China considering it should first confirm that the track is offered/);
   assert.match(visibleText(china), /should not assume a month-end cutoff or apply that month to other tracks/);
   const application = html.match(/<section\b[^>]*id="application-2027"[^>]*>[\s\S]*?<\/section>/)?.[0];
   assert.ok(application);
   const deadlineRows = [...application.matchAll(/<tr\b[^>]*>[\s\S]*?<\/tr>/g)].map(([row]) => row)
-    .filter((row) => visibleText(row).includes("deadline months"));
+    .filter((row) => visibleText(row).includes("deadline months") && !visibleText(row).includes("— provisional"));
   assert.equal(deadlineRows.length, 3, "month-only timing is verified for just three tracks");
   for (const [track, slug] of [["Biochemistry", "biochemistry"], ["Astrophysics", "astrophysics"], ["Bacterial Genomics", "bacterial-genomics"]]) {
     const row = deadlineRows.find((entry) => visibleText(entry).includes(`${track} deadline months`));
@@ -100,6 +101,12 @@ test("SSP shows the 2027 age requirement, fee, future opening and international 
     assert.match(visibleText(row), /not extrapolated to other tracks/);
     assert.ok(row.includes(`href="https://ssp.org/${slug}/"`));
   }
+  const cellBiology = [...application.matchAll(/<tr\b[^>]*>[\s\S]*?<\/tr>/g)].map(([row]) => row)
+    .find((row) => visibleText(row).includes("Cell Biology deadline months — provisional"));
+  assert.ok(cellBiology);
+  assert.match(visibleText(cellBiology), /January 2027 for international applications and February 2027 for domestic applications, by month only/);
+  assert.match(visibleText(cellBiology), /confirm that Cell Biology is offered in 2027/);
+  assert.ok(cellBiology.includes('href="https://ssp.org/cell-biology/"'));
   for (const [id, pattern] of [
     ["ssp-getting-started", /age 16–18 throughout/],
     ["ssp-admissions-faq", /at least 16 but under 19 throughout the program/],
@@ -240,7 +247,7 @@ test("PRIMES separates closed applications and withdrawn links from a new admiss
   assert.match(mit, /old PDF.*not reverified|has not reverified the file/);
 });
 
-test("CMO repairs its entry and adds the existing 2026 roster notice without reopening registration", async () => {
+test("CMO distinguishes 2026 national-final awards from the earlier roster notice", async () => {
   const html = await renderHtml("/competitions/cmo");
   const text = visibleText(html);
   assert.match(html, /href="https:\/\/www\.cms\.org\.cn\/competition\/NationalMiddleSchoolMathematicsWinterCamp\.html"/);
@@ -251,6 +258,11 @@ test("CMO repairs its entry and adds the existing 2026 roster notice without reo
   assert.match(text, /Specific current-cycle notices require separate verification/);
   assert.match(text, /make the verification date a policy publication date/);
   assert.match(html, /href="https:\/\/www\.cms\.org\.cn\/article\/1526\.html"/);
+  assert.match(html, /href="https:\/\/www\.cms\.org\.cn\/upload\/file\/2026\/1205\/1796472569_f9488c86796ac05d\.xlsx"/);
+  assert.match(text, /2026 决赛获奖名单已公布/);
+  assert.match(text, /706 award entries: 259 First Prize, 301 Second Prize and 146 Third Prize/);
+  assert.match(text, /Award counts and row order cannot establish score cutoffs/);
+  assert.match(text, /does not change provincial selection or invitation-based entry/);
   for (const pattern of [
     /original notice of 14 October 2026 confirms completion of the National League review/,
     /not a new policy published on November 23 or an open registration or appeal opportunity/,
