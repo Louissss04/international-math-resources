@@ -369,7 +369,7 @@ test("static SUMaC preserves 2027 application, aid and conflict scopes alongside
 test("static Yau mathematics aggregates cite dated originals without inventing global totals", async () => {
   const data = await loadStaticData();
   const yau = data.projects.find((project) => project.id === "yau-high-school-math-award");
-  assert.equal(yau.lastVerified, "2026-11-26");
+  assert.equal(yau.lastVerified, "2026-12-09");
   const sourceById = new Map(data.sources.map((source) => [source.id, source]));
   for (const [id, notice] of [
     ["research-yau-2026-global-finalists-consolidated", "67"],
@@ -388,8 +388,34 @@ test("static Yau mathematics aggregates cite dated originals without inventing g
   const final = yau.dates.find((date) => date.id === "yau-math-2026-final");
   assert.equal(final.date, "2026-12-05");
   assert.equal(final.endDate, "2026-12-06");
-  assert.equal(final.status, "confirmed");
-  const text = visibleText(await readRoute("/research/yau-high-school-mathematics-award", data));
+  assert.equal(final.status, "historical");
+  assert.match(final.note.en, /not the time or venue of each team's defense/);
+  const ceremonySource = sourceById.get("research-yau-2026-global-final-ceremony");
+  assert.ok(yau.sourceIds.includes(ceremonySource.id));
+  assert.equal(ceremonySource.url, "https://www.tsinghua.edu.cn/info/1177/129784.htm");
+  assert.equal(ceremonySource.verifiedAt, "2026-12-09");
+  assert.match(ceremonySource.appliesTo, /December 6, 2026 ceremony.*published December 8, 2026/);
+  const ceremony = yau.dates.find((date) => date.id === "yau-math-2026-award-ceremony");
+  assert.equal(ceremony.date, "2026-12-06");
+  assert.equal(ceremony.status, "historical");
+  assert.deepEqual(ceremony.sourceIds, [ceremonySource.id]);
+  assert.match(ceremony.note.en, /publication date is not the event date/);
+  const results = yau.sections.find((section) => section.id === "global-final-results-2026");
+  const table = results.tables[0];
+  for (const [label, patterns] of [
+    ["Entries and global finalists", [/2,275 teams from more than 700 schools/, /87 teams advanced/, /not a Mathematics finalist count/]],
+    ["Overall award outcome", [/75 awards/, /not a Mathematics discipline award count/, /Noether Mathematics Gold is not the Mathematics discipline Gold Award/]],
+  ]) {
+    const row = table.rows.find((item) => item.cells[0].en === label);
+    assert.deepEqual(row.sourceIds, [ceremonySource.id]);
+    for (const pattern of patterns) assert.match(row.cells[1].en, pattern);
+  }
+  assert.match(table.note.en, /no full Mathematics discipline award list, counts by medal level, or numerical cutoffs/);
+  assert.match(table.note.en, /neither changes registration rules nor replaces the existing AI policy/);
+  const html = await readRoute("/research/yau-high-school-mathematics-award", data);
+  assert.match(html, /id="global-final-results-2026"/);
+  assert.match(html, /href="https:\/\/www\.tsinghua\.edu\.cn\/info\/1177\/129784\.htm"/);
+  const text = visibleText(html);
   for (const pattern of [/12 First Prize; 17 Second Prize projects/, /not Gold, Silver, or Bronze awards at the global final/, /Do not treat 12 as the worldwide mathematics total/, /their original review windows have now ended/]) assert.match(text, pattern);
   assert.doesNotMatch(text, /名单与论文仍处于公示期|The list and reports remain under public review/);
 });
@@ -862,7 +888,7 @@ test("static HMMT records brochure conflicts without selecting a definitive earl
 test("static Yau mathematics dates distinguish semifinal and global-finalist public review", async () => {
   const data = await loadStaticData();
   const yau = data.projects.find((project) => project.id === "yau-high-school-math-award");
-  assert.equal(yau.lastVerified, "2026-11-26");
+  assert.equal(yau.lastVerified, "2026-12-09");
   const dateById = new Map(yau.dates.map((item) => [item.id, item]));
   for (const [id, start, end] of [
     ["yau-math-2026-registration", "2026-07-01", "2026-09-15"],

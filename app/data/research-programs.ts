@@ -307,6 +307,16 @@ export const researchProgramSources: SourceRecord[] = [
     note: t("11 月 23 日发布；按数学栏逐项计数，一等奖 12 个项目、二等奖 17 个项目。它们是分赛区奖项，不是全球总决赛金、银、铜奖；正文没有数值分数线，也未列数学三等奖栏目。本页不转载个人名单。", "Published November 23. Counting entries in the mathematics section gives 12 First Prize and 17 Second Prize projects. These are regional awards, not Gold, Silver, or Bronze awards at the global final. The body gives no numerical cutoffs and has no mathematics Third Prize heading. Individual names are not reproduced here."),
   },
   {
+    id: "research-yau-2026-global-final-ceremony",
+    label: t("清华大学：2026 丘成桐中学科学奖颁奖报道", "Tsinghua University: 2026 Yau Award Ceremony Report"),
+    owner: t("清华大学新闻网（数学中心供稿）", "Tsinghua University News (supplied by the Mathematical Sciences Center)"),
+    url: "https://www.tsinghua.edu.cn/info/1177/129784.htm",
+    kind: "official",
+    verifiedAt: "2026-12-09",
+    appliesTo: "December 6, 2026 ceremony and overall competition results; published December 8, 2026",
+    note: t("报道确认颁奖日期、地点及全赛事统计。科学金奖、诺特数学奖金奖和六大学科奖应分别理解；原文未列数学学科完整获奖名单、分等级数量或分数线。", "The report confirms the ceremony date, venue and competition-wide totals. The Science Gold Award, Noether Mathematics Gold and six subject awards have distinct scopes; the article does not supply a full Mathematics discipline roster, medal counts by level or score cutoffs."),
+  },
+  {
     id: "research-yau-apply-portal",
     label: t("丘成桐中学科学奖报名门户", "S.-T. Yau High School Science Award application portal"),
     owner: t("清华大学丘成桐数学科学中心", "Yau Mathematical Sciences Center, Tsinghua University"),
@@ -1024,8 +1034,12 @@ export const researchProgramProjects: ProjectRecord[] = [
     costBand: "free",
     status: "confirmed",
     cycle: "2026",
-    lastVerified: "2026-11-26",
+    lastVerified: "2026-12-09",
     alerts: [{
+      title: t("12 月 6 日全球总决赛颁奖：清华发布全赛事结果概况", "December 6 global-final awards: Tsinghua publishes the overall outcome"),
+      body: t("清华大学 12 月 8 日报道确认，12 月 6 日在校内蒙民伟音乐厅举行颁奖典礼，揭晓 75 项大奖；共有 87 支队伍晋级全球总决赛。这些是全赛事统计，不是数学学科奖项或入围人数。报道不是完整数学学科获奖名单，也不是新一届报名或分数线公告。", "A December 8 Tsinghua University report confirms that 75 awards were announced at the December 6 ceremony at the university's Meng Minwei Concert Hall, and that 87 teams advanced to the global final. These are competition-wide totals, not Mathematics award or finalist counts. The report is not a complete Mathematics discipline roster, a new-cycle entry notice, or a cutoff announcement."),
+      sourceIds: ["research-yau-2026-global-final-ceremony"],
+    }, {
       title: t("11 月 23 日数学入围名单与内地分赛区奖项", "November 23 mathematics finalist list and mainland regional awards"),
       body: t("官网新增总决赛入围名单及中国内地分赛区获奖名单：前者数学栏列 12 个项目，后者数学一等奖 12 个、二等奖 17 个。入围与分赛区奖项不能写成全球总决赛获奖；12 个入围项目也不能推算为含所有海外赛区的全球总名额。既有公示窗口均已结束；本次不是新报名、延期或新增分数线通知。", "The organizer has published a finalist list and a mainland-China regional award list: the former lists 12 mathematics projects, while the latter lists 12 First Prize and 17 Second Prize mathematics projects. Finalist status and regional awards are not global-final awards, and the 12 listed finalists must not be extrapolated into a worldwide total including all overseas regions. The previously recorded review windows have ended; this is not a registration, extension, or new-cutoff notice."),
       sourceIds: ["research-yau-2026-global-finalists-consolidated", "research-yau-2026-mainland-regional-awards", "research-yau-global-finalists-2026", "research-yau-overseas-finalists-2026"],
@@ -1067,9 +1081,23 @@ export const researchProgramProjects: ProjectRecord[] = [
       { id: "yau-math-2026-public-review", label: t("2026 总决赛入围名单及论文公示（已结束）", "2026 Public Review of Global-Finalist Lists and Reports — Ended"), date: "2026-11-13", endDate: "2026-11-19", status: "historical", region: t("中国内地赛区；线上公示", "Mainland China region; online public review"), sourceIds: ["research-yau-global-finalists-2026"], note: t("原公示至 11 月 19 日 24:00，现已结束；入围名单不等于全球总决赛获奖结果，11 月 23 日名单另列来源。", "The original review ended November 19 at 24:00. Finalist lists are not global-final award results; the November 23 list is sourced separately.") },
       { id: "yau-math-2026-asia-public-review", label: t("2026 亚洲赛区总决赛入围名单及论文公示（已结束）", "2026 Asian-Region Global-Finalist Public Review — Ended"), date: "2026-11-17", endDate: "2026-11-23", status: "historical", region: t("亚洲赛区；北京时间", "Asian region; Beijing time"), sourceIds: ["research-yau-overseas-finalists-2026"], note: t("原公示于 11 月 23 日 24:00 截止，现已结束；数学 2 支入围团队的既有记录保留。", "The original review closed November 23 at 24:00 and has ended; the existing record of two mathematics teams is retained.") },
       { id: "yau-math-2026-north-america-public-review", label: t("2026 北美赛区总决赛入围名单及论文公示（已结束）", "2026 North-American Global-Finalist Public Review — Ended"), date: "2026-11-19", endDate: "2026-11-25", status: "historical", region: t("北美赛区；北京时间", "North-American region; Beijing time"), sourceIds: ["research-yau-overseas-finalists-2026"], note: t("4 支北美赛区团队入围的既有记录保留；原公示于 11 月 25 日 24:00 截止，现已结束。", "The existing record of four North-American finalist teams is retained; the original review closed November 25 at 24:00 and has ended.") },
-      { id: "yau-math-2026-final", label: t("2026 全球总决赛与颁奖", "2026 Global Final and Awards"), date: "2026-12-05", endDate: "2026-12-06", status: "confirmed", region: t("清华大学", "Tsinghua University"), sourceIds: ["research-yau-rules", "research-yau-schedule-2026"] },
+      { id: "yau-math-2026-final", label: t("2026 全球总决赛与颁奖原日程", "2026 Global Final and Awards — Published Schedule"), date: "2026-12-05", endDate: "2026-12-06", status: "historical", region: t("清华大学", "Tsinghua University"), sourceIds: ["research-yau-rules", "research-yau-schedule-2026"], note: t("保留原日程；颁奖实际日期见清华大学报道，不据报道推定各队答辩时间或会场。", "The published schedule is retained. Tsinghua's report confirms the actual ceremony date, not the time or venue of each team's defense.") },
+      { id: "yau-math-2026-award-ceremony", label: t("2026 总决赛颁奖典礼（已举行）", "2026 Global-Final Award Ceremony — Held"), date: "2026-12-06", status: "historical", region: t("清华大学蒙民伟音乐厅", "Meng Minwei Concert Hall, Tsinghua University"), sourceIds: ["research-yau-2026-global-final-ceremony"], note: t("清华新闻网 12 月 8 日报道，12 月 6 日举行颁奖典礼及科学论坛；报道发布日期不是活动日期。", "Tsinghua News reported on December 8 that the ceremony and Science Forum were held on December 6. The publication date is not the event date.") },
     ],
     sections: [
+      {
+        id: "global-final-results-2026",
+        title: t("2026 全球总决赛颁奖：全赛事结果与数学范围", "2026 Global-Final Awards: Overall Outcome and Mathematics Scope"),
+        intro: t("清华大学新闻网 12 月 8 日刊发数学中心供稿，确认 12 月 6 日举行颁奖典礼与科学论坛。以下为报道给出的全赛事统计及其范围，不是数学学科完整获奖名单。", "Tsinghua News published the Mathematical Sciences Center report on December 8, confirming the December 6 ceremony and Science Forum. The figures below describe the overall event, not a complete Mathematics discipline roster."),
+        tables: [{
+          columns: [t("事项", "Item"), t("官方报道与范围", "Official report and scope")],
+          rows: [
+            { cells: [t("报名与总决赛入围", "Entries and global finalists"), t("海内外 700 余所学校的 2,275 支队伍报名；87 支队伍经评审晋级全球总决赛。87 是跨学科总数，不是数学入围数。", "2,275 teams from more than 700 schools in China and abroad entered; 87 teams advanced to the global final. The 87 is an across-discipline total, not a Mathematics finalist count.")], sourceIds: ["research-yau-2026-global-final-ceremony"] },
+            { cells: [t("颁奖结果概况", "Overall award outcome"), t("颁奖现场揭晓 75 项大奖。报道分别提及科学金奖、诺特数学奖及六大学科奖；75 不是数学学科获奖数量，诺特数学奖金奖也不能当作本页数学学科金奖。", "The ceremony announced 75 awards. The report distinguishes the Science Gold Award, Noether Mathematics Award, and six subject awards. The 75 is not a Mathematics discipline award count, and Noether Mathematics Gold is not the Mathematics discipline Gold Award covered on this page.")], sourceIds: ["research-yau-2026-global-final-ceremony"] },
+          ],
+          note: t("报道未列数学学科完整获奖名单、各等级获奖数量或数值分数线。此前 11 月 23 日数学栏计数仍只对应各自入围名单和内地分赛区获奖名单。核对具体项目，以组委会正式结果为准；这篇报道不改变报名规则，也不替代已有 AI 使用规定。", "The report gives no full Mathematics discipline award list, counts by medal level, or numerical cutoffs. The November 23 mathematics counts still apply only to their respective finalist and mainland regional-award lists. Use an official award notice to verify a specific project; this report neither changes registration rules nor replaces the existing AI policy."),
+        }],
+      },
       {
         id: "mathematics-lists-2026-nov23",
         title: t("11 月 23 日数学名单：入围与分赛区奖项", "November 23 Mathematics Lists: Finalists and Regional Awards"),
@@ -1149,12 +1177,13 @@ export const researchProgramProjects: ProjectRecord[] = [
         id: "yau-verification-history",
         title: t("名单与奖项核对记录", "List and Award Verification Record"),
         paragraphs: [
+          t("2026 年 12 月 9 日：核对清华大学 12 月 8 日发布的颁奖报道，补记 12 月 6 日典礼和全赛事统计；不将报道中各项总数、诺特数学奖或此前区域名单写成全球数学学科的完整成绩。比赛官网公告索引未出现新结果链接；未据典礼发言推定 AI 政策改变。", "December 9, 2026: verified Tsinghua University's December 8 ceremony report and recorded the December 6 event and overall figures. These totals, the Noether Mathematics Award and the earlier regional lists do not establish full global Mathematics results. The contest announcement index did not show a new results link; remarks at the ceremony are not treated as a change to AI policy."),
           t("2026 年 11 月 26 日：从主办方首页发现并核对 11 月 23 日的两份新名单，补充数学栏入围 12 个项目、内地分赛区一等奖 12 个及二等奖 17 个的栏目计数。以上日期是原公告日期，不是 11 月 26 日发布的新资格或新报名政策；不把名单推算为数值分数线、全球数学总名额或全球决赛奖项，也不转载个人名单。", "November 26, 2026: discovered and verified the two November 23 lists through the organizer's homepage, adding section counts of 12 mathematics finalist entries and 12 First Prize plus 17 Second Prize mathematics entries in the mainland regional awards. November 23 is the original publication date, not a new eligibility or registration policy issued on November 26. These lists are not extrapolated into numerical cutoffs, worldwide mathematics places, or global-final awards, and individual names are not reproduced."),
           t("本轮另重读日程和 7 月 8 日 AI 规则，未见赛期或 AI 政策变化；没有重新核验 11 月 13 日及 17／19 日公告中的个人名单或论文。旧公示期限按既有来源保留为已结束的历史窗口，不因新名单延长。12 月 5–6 日清华大学总决赛保持原日期，具体安排仍以组委会最终通知为准。", "This round also reread the calendar and July 8 AI rules without finding a date or AI-policy change. It did not reverify individual names or reports in the November 13 and November 17/19 notices. Their previously sourced review periods are retained as ended historical windows, not extended by the new lists. The December 5–6 final at Tsinghua retains its original dates; detailed arrangements remain subject to the organizer's final notice."),
         ],
       },
     ],
-    sourceIds: ["research-yau-home", "research-yau-rules", "research-yau-schedule-2026", "research-yau-semifinals-2026", "research-yau-semifinal-list-2026", "research-yau-global-finalists-2026", "research-yau-overseas-finalists-2026", "research-yau-2026-global-finalists-consolidated", "research-yau-2026-mainland-regional-awards", "research-yau-apply-portal", "research-yau-ai-rules-2026", "research-yau-faq", "research-yau-criteria"],
+    sourceIds: ["research-yau-home", "research-yau-rules", "research-yau-schedule-2026", "research-yau-semifinals-2026", "research-yau-semifinal-list-2026", "research-yau-global-finalists-2026", "research-yau-overseas-finalists-2026", "research-yau-2026-global-finalists-consolidated", "research-yau-2026-mainland-regional-awards", "research-yau-2026-global-final-ceremony", "research-yau-apply-portal", "research-yau-ai-rules-2026", "research-yau-faq", "research-yau-criteria"],
     relatedIds: ["research-start", "research-integrity", "research-records"],
     searchTerms: ["丘成桐中学科学奖", "丘成桐数学奖", "中学生数学论文", "Yau High School Science Award"],
   },

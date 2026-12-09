@@ -227,6 +227,25 @@ test("Yau mathematics lists keep regional prizes separate from final places and 
   assert.match(text, /their original review windows have now ended/);
   assert.match(text, /not a new eligibility or registration policy issued on November 26/);
   assert.doesNotMatch(text, /名单与论文仍处于公示期|The list and reports remain under public review/);
+  const results = html.match(/<section\b[^>]*id="global-final-results-2026"[^>]*>[\s\S]*?<\/section>/)?.[0];
+  assert.ok(results, "missing the post-event outcome section");
+  assert.match(results, /href="https:\/\/www\.tsinghua\.edu\.cn\/info\/1177\/129784\.htm"/);
+  for (const pattern of [
+    /2,275 teams from more than 700 schools/,
+    /87 teams advanced to the global final/,
+    /across-discipline total, not a Mathematics finalist count/,
+    /75 awards/,
+    /not a Mathematics discipline award count/,
+    /Noether Mathematics Gold is not the Mathematics discipline Gold Award/,
+    /no full Mathematics discipline award list, counts by medal level, or numerical cutoffs/,
+    /neither changes registration rules nor replaces the existing AI policy/,
+  ]) assert.match(visibleText(results), pattern);
+  const ceremony = [...html.matchAll(/<tr\b[^>]*>[\s\S]*?<\/tr>/g)].map(([row]) => row)
+    .find((row) => row.includes("2026 Global-Final Award Ceremony"));
+  assert.ok(ceremony);
+  assert.match(visibleText(ceremony), /2026-12-06/);
+  assert.match(visibleText(ceremony), /Meng Minwei Concert Hall/);
+  assert.match(visibleText(ceremony), /December 8 that the ceremony and Science Forum were held on December 6/);
 });
 
 test("PRIMES separates closed applications and withdrawn links from a new admissions round", async () => {
