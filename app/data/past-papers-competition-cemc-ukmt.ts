@@ -133,10 +133,19 @@ const bmo1Archive: PastPaperArchiveRecord = {
   projectId: "bmo1",
   availability: "official",
   summary: t(
-    "BMOS 官方页面逐年列出 BMO／BMO1 试卷，并提供 1993 年以来 BMO1、BMO2 全部题目的汇编 PDF。1965—1972 年原卷目前未在官网提供；BMOS 仅指向含这些题目的正式出版物。",
-    "The official BMOS page lists BMO/BMO1 papers by year and provides a compiled PDF of all BMO1 and BMO2 problems from 1993 onward. Original papers from 1965–1972 are not currently available online; BMOS instead points to a published book containing those problem statements.",
+    "BMOS 提供 2026 年 11 月 18 日 BMO1 试卷原链。历年档案逐年列出 BMO／BMO1 试卷，并提供 1993 年以来 BMO1、BMO2 题目汇编 PDF。1965—1972 年原卷未在档案提供，BMOS 指向收录题目的正式出版物。",
+    "BMOS provides the original link to the BMO1 paper sat on 18 November 2026. Its archive lists BMO/BMO1 papers by year and offers a compiled PDF of BMO1 and BMO2 problems from 1993 onward. The archive does not host 1965–1972 originals; BMOS points to a published book with those problems.",
   ),
   links: [
+    {
+      title: t("2026 年 11 月 BMO1 官方试卷", "Official November 2026 BMO1 paper"),
+      provider: BMOS,
+      url: "https://bmos.ukmt.org.uk/home/bmo1-2027.pdf",
+      authority: "official",
+      kind: "download-page",
+      access: "free",
+      note: t("卷面日期为 2026 年 11 月 18 日，并非文件名所示年份的 11 月；此链接为原卷，不是解答，本站不托管副本。", "The cover dates the sitting to 18 November 2026, despite the filename using 2027. This link is to the original paper, not solutions; no copy is hosted here."),
+    },
     {
       title: t("BMO1 官方历年试卷档案", "Official BMO1 past-paper archive"),
       provider: BMOS,
@@ -162,7 +171,7 @@ const bmo1Archive: PastPaperArchiveRecord = {
       ),
     },
   ],
-  lastVerified: VERIFIED_AT,
+  lastVerified: "2026-12-10",
 };
 
 const bmo2Archive: PastPaperArchiveRecord = {

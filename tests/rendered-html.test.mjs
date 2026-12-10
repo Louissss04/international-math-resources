@@ -295,6 +295,30 @@ test("CMO distinguishes 2026 national-final awards from the earlier roster notic
   assert.doesNotMatch(text, /latest current-edition entries.*remained the 2025 CMO roster|尚未公布比赛日期、承办地和营员名单/);
 });
 
+test("BMO1 renders the 2026 UK awards and BMO2 invitation cutoffs without importing them into China", async () => {
+  const bmo1 = await renderHtml("/competitions/bmo-1");
+  const awards = bmo1.match(/<section\b[^>]*id="bmo1-2026-uk-results"[^>]*>[\s\S]*?<\/section>/)?.[0];
+  assert.ok(awards, "BMO1 must show the current UK award and progression scope");
+  const awardsText = visibleText(awards);
+  assert.match(awardsText, /Certificates: Merit \/ Distinction 11／24 11 \/ 24/);
+  assert.match(awardsText, /Medals: Bronze \/ Silver \/ Gold 35／40／46 35 \/ 40 \/ 46/);
+  assert.match(awardsText, /英国/);
+  assert.match(bmo1, /href="https:\/\/ukmt\.org\.uk\/senior-challenges\/british-maths-olympiad-round-1-awards"/);
+  assert.match(bmo1, /href="https:\/\/bmos\.ukmt\.org\.uk\/home\/bmo1-2027\.pdf"/);
+  assert.match(bmo1, /id="bmo1-verification-history"/);
+
+  const bmo2 = await renderHtml("/competitions/bmo-2");
+  const progression = bmo2.match(/<section\b[^>]*id="bmo2-2027-uk-invitation-cutoffs"[^>]*>[\s\S]*?<\/section>/)?.[0];
+  assert.ok(progression, "BMO2 must show the UK cutoffs as invitation thresholds");
+  const progressionText = visibleText(progression);
+  assert.match(progressionText, /Year 13 and Year 12 35（两组） 35 \(both groups\)/);
+  assert.match(progressionText, /Year 11 and Year 10 or below 32（两组） 32 \(both groups\)/);
+  assert.match(progressionText, /does not prove that any individual invitation has been sent/);
+  assert.match(progressionText, /China|Chinese/);
+  assert.match(progressionText, /中国/);
+  assert.match(progression, /british-maths-olympiad-round-1-awards/);
+});
+
 test("BMO2 distinguishes UK final invitations and future material release from China registration", async () => {
   const html = await renderHtml("/competitions/bmo-2");
   const text = visibleText(html);

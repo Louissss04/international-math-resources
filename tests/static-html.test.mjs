@@ -510,6 +510,40 @@ test("static CMO separates the 2026 final awards, October review, and still-unve
   assert.doesNotMatch(text, /latest current-edition entries.*remained the 2025 CMO roster|尚未公布比赛日期、承办地和营员名单/);
 });
 
+test("static BMO1 separates 2026 UK paper-score cutoffs from SMC and mainland-China qualification", async () => {
+  const data = await loadStaticData();
+  const rows = data.thresholds.filter((row) => row.projectId === "bmo1" && row.year === "2026");
+  const ukRows = rows.filter((row) => row.sitting === "UKMT published cutoffs");
+  const expected = [
+    ["Merit cutoff", "11"], ["Distinction cutoff", "24"],
+    ["Bronze medal cutoff", "35"], ["Silver medal cutoff", "40"], ["Gold medal cutoff", "46"],
+    ["BMO2 Year 13 cutoff", "35"], ["BMO2 Year 12 cutoff", "35"],
+    ["BMO2 Year 11 cutoff", "32"], ["BMO2 Year 10 and below cutoff", "32"],
+  ];
+  assert.equal(ukRows.length, expected.length);
+  for (const [metric, value] of expected) {
+    const row = ukRows.find((item) => item.metric.en === metric);
+    assert.equal(row?.value, value, metric);
+    assert.equal(row?.maxScore, "60", metric);
+    assert.equal(row?.status, "confirmed", metric);
+    assert.deepEqual(row?.sourceIds, ["ukmt-bmo1-awards"], metric);
+  }
+  const mainland = rows.find((row) => row.sitting === "Mainland China");
+  assert.deepEqual([mainland?.value, mainland?.maxScore, mainland?.sourceIds], ["7", "60", ["aseeder-bmo-china"]]);
+  const smc = rows.find((row) => row.sitting === "SMC qualification");
+  assert.deepEqual([smc?.value, smc?.maxScore, smc?.sourceIds], ["101", "125", ["ukmt-smc-awards"]]);
+
+  const bmo1 = data.projects.find((project) => project.id === "bmo1");
+  assert.equal(bmo1.lastVerified, "2026-12-10");
+  const sources = new Map(data.sources.map((source) => [source.id, source]));
+  assert.equal(sources.get("ukmt-bmo1-awards")?.verifiedAt, "2026-12-10");
+  assert.equal(sources.get("bmos-bmo1-2026-paper")?.url, "https://bmos.ukmt.org.uk/home/bmo1-2027.pdf");
+  const html = await readRoute("/competitions/bmo-1", data);
+  assert.match(html, /id="bmo1-2026-uk-results"/);
+  assert.match(html, /href="https:\/\/ukmt\.org\.uk\/senior-challenges\/british-maths-olympiad-round-1-awards"/);
+  assert.match(html, /href="https:\/\/bmos\.ukmt\.org\.uk\/home\/bmo1-2027\.pdf"/);
+});
+
 test("static BMO2 preserves UK-only invitation and material dates without resolving the China conflict", async () => {
   const data = await loadStaticData();
   const comparison = visibleText(await readRoute("/competition-compare", data));
@@ -519,8 +553,12 @@ test("static BMO2 preserves UK-only invitation and material dates without resolv
   assert.match(runtime, /Next published milestone/);
   assert.match(runtime, /localized\(dates\[0\]\.label\)/);
   const bmo2 = data.projects.find((project) => project.id === "bmo2");
-  assert.equal(bmo2.lastVerified, "2026-11-22");
+  assert.equal(bmo2.lastVerified, "2026-12-10");
   assert.equal(bmo2.status, "conflict");
+  const cutoffSection = bmo2.sections.find((section) => section.id === "bmo2-2027-uk-invitation-cutoffs");
+  assert.ok(cutoffSection, "keep the published UK thresholds separate from Chinese qualification");
+  assert.match(JSON.stringify(cutoffSection), /"ukmt-bmo1-awards"/);
+  assert.match(JSON.stringify(cutoffSection), /中国/);
   const invitation = bmo2.facts.find((fact) => fact.label.en === "UK final invitations");
   assert.match(invitation.value.en, /around 100 qualifiers based on BMO1 results/);
   assert.match(invitation.value.en, /current formal invitations determine entry/);

@@ -501,8 +501,9 @@ export const competitionSources: SourceRecord[] = [
     owner: t("英国数学基金会", "UK Mathematics Trust"),
     url: "https://ukmt.org.uk/senior-challenges/british-maths-olympiad-round-1-awards",
     kind: "official-data",
-    verifiedAt: "2026-09-14",
-    appliesTo: "BMO1 certificates and medals",
+    verifiedAt: "2026-12-10",
+    appliesTo: "2026 BMO1 certificates, medals and 2027 UK BMO National Final invitation thresholds; historical cutoffs also listed",
+    note: t("当届奖项与按英国年级划分的总决赛邀请线均为 BMO1 原始分，满分 60。分数表不确认个别邀请已发出，也不适用于中国合作赛区。", "Current awards and UK year-group invitation thresholds use BMO1 raw marks out of 60. The table does not confirm that individual invitations were sent or apply to the China-partner route."),
   },
   {
     id: "ukmt-bmo2",
@@ -624,6 +625,16 @@ export const competitionSources: SourceRecord[] = [
     kind: "official-archive",
     verifiedAt: "2026-08-04",
     appliesTo: "BMO1 and BMO2 papers, reports and history",
+  },
+  {
+    id: "bmos-bmo1-2026-paper",
+    label: t("2026 年 11 月 18 日 BMO1 官方试卷", "Official BMO1 paper — 18 November 2026"),
+    owner: t("British Mathematical Olympiad Subtrust", "British Mathematical Olympiad Subtrust"),
+    url: "https://bmos.ukmt.org.uk/home/bmo1-2027.pdf",
+    kind: "official-archive",
+    verifiedAt: "2026-12-10",
+    appliesTo: "2026 BMO1 paper for the 2026–27 season",
+    note: t("BMOS 11 月 20 日公告链接的原卷。文件名使用 2027，卷面考试日期是 2026 年 11 月 18 日；仅链接原卷，不托管或作为官方解答。", "The original paper linked in the 20 November BMOS notice. The filename uses 2027, but the cover gives 18 November 2026 as the sitting date. This link is to the paper, not a hosted copy or an official solution set."),
   },
   {
     id: "bmos-bmo1-2025-markers-report",
@@ -2604,7 +2615,12 @@ export const competitionProjects: ProjectRecord[] = [
     costBand: "varies",
     status: "conflict",
     cycle: "2026–27",
-    lastVerified: "2026-10-26",
+    lastVerified: "2026-12-10",
+    alerts: [{
+      title: t("UKMT 已公布 2026 BMO1 奖项线和 2027 英国总决赛邀请线", "UKMT publishes 2026 BMO1 award cutoffs and 2027 UK final invitation cutoffs"),
+      body: t("2026 BMO1 满分 60：Merit 11、Distinction 24、铜牌 35、银牌 40、金牌 46。2027 英国总决赛邀请线按英国年级为 Year 13／12：35；Year 11／Year 10 及以下：32。达到分数线不等于已收到正式邀请；中国合作赛区另按承办方通知。", "Out of 60 on 2026 BMO1: Merit 11, Distinction 24, Bronze 35, Silver 40 and Gold 46. The 2027 UK final invitation thresholds are 35 for Years 13 and 12 and 32 for Year 11 and Year 10 or below. Meeting a cutoff is not confirmation of a formal invitation; the China-partner route follows its organiser’s separate notices."),
+      sourceIds: ["ukmt-bmo1-awards"],
+    }],
     facts: [
       { label: t("2026 SMC 晋级分数", "2026 SMC qualification score"), value: t("SMC 至少 101／125 分，并须符合自动晋级资格；这不是 BMO1 试卷成绩，也不等同于中国学生自动获邀。", "At least 101/125 in the SMC, subject to automatic-entry eligibility. This is not a BMO1 paper score or an automatic invitation for students in China."), sourceIds: ["ukmt-smc-awards"] },
       { label: t("题量与时长", "Questions and duration"), value: t("6 道证明题，3.5 小时；满分 60", "6 proof problems, 3.5 hours; maximum 60"), sourceIds: ["ukmt-bmo1"] },
@@ -2637,7 +2653,22 @@ export const competitionProjects: ProjectRecord[] = [
           t("中国承办页允许中国学生无需先凭 SMC 成绩获邀即可报名 BMO1，但作答形式明确为仅限学校组织的在线竞赛；不提供个人居家参赛入口。", "The China organiser's page allows students in China to enter BMO1 without first qualifying through SMC, but explicitly limits the online contest to school-organised sittings; it does not provide an individual at-home entry route."),
           t("符合 British Schools Overseas 条件的在华学校也可直接注册 UKMT，由 coordinator 处理邀请名额或购买 discretionary entry；其他中国学校使用 UKMT 确认的 ASDAN China／SEED 合作路径。", "A school in China that meets British Schools Overseas conditions may also register directly with UKMT, with its coordinator handling an invitation or discretionary entry; other Chinese schools use the ASDAN China/SEED route confirmed by UKMT."),
           t("UKMT 可能核验 coordinator 的学校证件，但未列中国学生统一证件清单；学生按学校／ASEEDER 当届参赛或竞赛通知执行，报名截止见 BMO 中国承办页。", "UKMT may verify the coordinator's school ID but does not list a uniform ID set for students in China; students follow the school's/ASEEDER's current participation or contest notice, and the China BMO page gives the entry deadline."),
+          t("UKMT 原表的 35／32 分是 2027 英国总决赛邀请线，不替换中国合作赛区的资格、奖项或出分通知；走 UKMT 直报路径的在华学生应通过学校核对正式邀请。", "UKMT’s 35/32 marks are for 2027 UK final invitations, not a replacement for China-partner eligibility, awards or result notices. Students in China in the direct UKMT route should check formal invitations with their school."),
         ],
+      },
+      {
+        id: "bmo1-2026-uk-results",
+        title: t("2026 BMO1 官方奖项线与英国总决赛邀请线", "2026 BMO1 official award and UK final invitation cutoffs"),
+        tables: [{
+          columns: [t("项目", "Category"), t("BMO1 原始分（满分 60）", "BMO1 raw marks (out of 60)")],
+          rows: [
+            { cells: [t("证书：Merit／Distinction", "Certificates: Merit / Distinction"), t("11／24", "11 / 24")], sourceIds: ["ukmt-bmo1-awards"] },
+            { cells: [t("奖牌：铜／银／金", "Medals: Bronze / Silver / Gold"), t("35／40／46", "35 / 40 / 46")], sourceIds: ["ukmt-bmo1-awards"] },
+            { cells: [t("2027 英国总决赛：Year 13、Year 12", "2027 UK final: Year 13 and Year 12"), t("35（两组）", "35 (both groups)")], sourceIds: ["ukmt-bmo1-awards"] },
+            { cells: [t("2027 英国总决赛：Year 11、Year 10 及以下", "2027 UK final: Year 11 and Year 10 or below"), t("32（两组）", "32 (both groups)")], sourceIds: ["ukmt-bmo1-awards"] },
+          ],
+          note: t("这是 2026 BMO1 的原始分，不是 SMC 分数，也不是 2027 BMO2 试卷分数。英国总决赛还须符合当届资格并收到正式邀请；中国合作赛区不能套用英国邀请线。", "These are 2026 BMO1 raw marks, not SMC marks or scores on the 2027 BMO2 paper. The UK final also requires the applicable eligibility and a formal invitation. Do not apply UK invitation cutoffs to the China-partner route."),
+        }],
       },
       {
         id: "awards",
@@ -2657,10 +2688,18 @@ export const competitionProjects: ProjectRecord[] = [
         title: t("官方历年材料", "Official archive"),
         bullets: [
           t("UKMT 试题库与 BMOS 档案提供历年 BMO1 试题、解答及赛事报告；当届证书、奖牌和 BMO2 资格线见 BMO1 奖项页。", "The UKMT paper library and BMOS archive provide past BMO1 papers, solutions and competition reports; current certificate, medal and BMO2 qualification thresholds are published on the BMO1 awards page."),
+          t("BMOS 11 月 20 日公告已链接 2026 年 11 月 18 日 BMO1 试卷。PDF 文件名中的 2027 是跨年赛季标识；这份文件是试卷，不是解答或中国赛区专用卷。", "BMOS’s 20 November notice links the 18 November 2026 BMO1 paper. The PDF filename uses 2027 for the cross-year season; the document is the paper, not a solution set or a China-specific paper."),
+        ],
+      },
+      {
+        id: "bmo1-verification-history",
+        title: t("当届结果核验记录", "Current result verification history"),
+        bullets: [
+          t("2026-12-10：核对 UKMT 2026 BMO1 证书／奖牌线及 2027 英国总决赛邀请线，并补入 BMOS 已公开的试卷原链。核验日不是原始发布日；仍未据公开分数表确认个人成绩、邀请发送或中国赛区安排。", "10 December 2026: verified UKMT’s 2026 BMO1 certificate and medal cutoffs and 2027 UK final invitation thresholds, and added BMOS’s already-public paper link. This is the verification date, not the publication date. Public cutoffs do not establish individual results, the sending of invitations or China-partner arrangements."),
         ],
       },
     ],
-    sourceIds: ["ukmt-bmo1", "ukmt-bmo1-awards", "ukmt-calendar-2026-27", "ukmt-overseas-handbook", "ukmt-china-partnership", "ukmt-account-registration", "ukmt-competitions-handbook", "ukmt-competition-papers", "aseeder-bmo-china", "bmos-bmo-archive", "bmos-bmo1-2025-markers-report", "bmos-bmo1-2024-markers-report", "bmos-eligibility"],
+    sourceIds: ["ukmt-bmo1", "ukmt-bmo1-awards", "ukmt-calendar-2026-27", "ukmt-overseas-handbook", "ukmt-china-partnership", "ukmt-account-registration", "ukmt-competitions-handbook", "ukmt-competition-papers", "aseeder-bmo-china", "bmos-bmo-archive", "bmos-bmo1-2026-paper", "bmos-bmo1-2025-markers-report", "bmos-bmo1-2024-markers-report", "bmos-eligibility"],
     relatedIds: ["smc", "senior-kangaroo", "bmo2"],
     searchTerms: ["BMO1", "British Mathematical Olympiad", "proof", "Merit", "Distinction", "medal", "BMO2 cutoff"],
   },
@@ -2679,7 +2718,12 @@ export const competitionProjects: ProjectRecord[] = [
     costBand: "varies",
     status: "conflict",
     cycle: "2026–27",
-    lastVerified: "2026-11-22",
+    lastVerified: "2026-12-10",
+    alerts: [{
+      title: t("2027 英国总决赛邀请线已公布", "2027 UK final invitation cutoffs are published"),
+      body: t("2026 BMO1 原始分（满分 60）：Year 13、Year 12 均为 35，Year 11、Year 10 及以下均为 32。分数线不确认个别邀请已发出；须由学校核对正式邀请，中国合作赛区不套用此表。", "On the 2026 BMO1 paper (out of 60), the cutoffs are 35 for Years 13 and 12 and 32 for Year 11 and Year 10 or below. These cutoffs do not confirm that individual invitations were sent. Check formal invitations through the school; the table does not apply to the China-partner route."),
+      sourceIds: ["ukmt-bmo1-awards", "ukmt-bmo2"],
+    }],
     facts: [
       { label: t("题量与时长", "Questions and duration"), value: t("4 道证明题，3.5 小时；满分 40", "4 proof problems, 3.5 hours; maximum 40"), sourceIds: ["ukmt-bmo2"] },
       { label: t("评分", "Marking"), value: t("每题 10 分，按数学进展与证明完整度评分", "10 points per problem, awarded for mathematical progress and completeness of proof"), sourceIds: ["ukmt-bmo2-awards"] },
@@ -2710,7 +2754,20 @@ export const competitionProjects: ProjectRecord[] = [
           t("符合 British Schools Overseas 条件的在华学校若走 UKMT 直报路径，也须由 coordinator 按当届 BMO1 邀请处理；当前 UKMT 原文不再接受 BMO National Final 的 discretionary entry。达到往届分数线本身不构成当届资格。", "Where an eligible British Schools Overseas school in China uses the direct UKMT route, its coordinator must handle the current BMO1 invitation; the current UKMT original no longer accepts discretionary entries to the BMO National Final. Matching a historical cutoff alone does not establish current eligibility."),
           t("12 月 9 日邀请安排和 2 月 1／3 日材料安排属于 UKMT 英国总决赛流程，不能据此推断中国合作赛区出分日、报名开放或资格。中国合作页仍列 2027-01-21 17:00–20:30、2027-01-11 报名截止；与伦敦现场总决赛的关系仍待官方解释。", "The 9 December invitation schedule and 1/3 February material dates belong to UKMT's UK final process; they do not establish China-partner results dates, registration access or eligibility. The China partner page still lists 21 January 2027, 17:00–20:30, with an 11 January entry deadline; its relationship to the London in-person final still needs official clarification."),
           t("UKMT 未列中国学生统一证件清单；入场／登录材料按原学校或 ASEEDER 当届通知执行，资格线和报名截止以 BMO 中国承办页最新公告为准。", "UKMT does not list a uniform document set for students in China; entry/login materials follow the original school's or ASEEDER's current notice, and the latest China BMO page controls the cutoff and entry deadline."),
+          t("公布的 35／32 分是英国总决赛邀请线，不是中国合作赛区新资格线，也不解决 1 月 21 日学校赛点与 1 月 30 日伦敦现场总决赛之间的关系。", "The published 35/32 marks are UK final invitation cutoffs, not new China-partner thresholds, and they do not resolve the relationship between the 21 January China school sitting and the 30 January London final."),
         ],
+      },
+      {
+        id: "bmo2-2027-uk-invitation-cutoffs",
+        title: t("2027 英国总决赛邀请线（按 2026 BMO1 成绩）", "2027 UK final invitation cutoffs (using 2026 BMO1 marks)"),
+        tables: [{
+          columns: [t("英国年级", "UK year group"), t("BMO1 原始分（满分 60）", "BMO1 raw marks (out of 60)")],
+          rows: [
+            { cells: [t("Year 13、Year 12", "Year 13 and Year 12"), t("35（两组）", "35 (both groups)")], sourceIds: ["ukmt-bmo1-awards"] },
+            { cells: [t("Year 11、Year 10 及以下", "Year 11 and Year 10 or below"), t("32（两组）", "32 (both groups)")], sourceIds: ["ukmt-bmo1-awards"] },
+          ],
+          note: t("这些是英国总决赛的 BMO1 邀请线，不是 BMO2 卷面分数或中国合作赛区资格。仍须符合当届邀请范围及资格、由学校核对正式邀请。公开分数表不证明已发送任何个人邀请。", "These are BMO1 invitation cutoffs for the UK final, not BMO2 paper scores or China-partner eligibility. The current invitation and eligibility rules still apply; confirm a formal invitation through the school. The published table does not prove that any individual invitation has been sent."),
+        }],
       },
       {
         id: "eligibility",
@@ -2743,11 +2800,12 @@ export const competitionProjects: ProjectRecord[] = [
         id: "bmo2-verification-history",
         title: t("当届安排补充与核验记录", "Current arrangements and verification history"),
         bullets: [
+          t("2026-12-10：核对 UKMT BMO1 奖项页公布的当届年级邀请线。英国总决赛页仍把 12 月 9 日写作预计发送日；公开分数线不证实发送日期、个人邀请或回复截止，也不改变中国合作赛区待核范围。", "10 December 2026: verified current year-group invitation cutoffs on UKMT’s BMO1 awards page. The UK final page still gives 9 December as the expected issue date. Public cutoffs do not establish the actual sending date, individual invitations or reply deadlines, or change the unresolved China-partner scope."),
           t("2026-11-22：根据 UKMT 当届页面及其链接的 2026 年 11 月版 FAQ（版本 1.0），补充邀请范围、预计发出日、伦敦具体赛址与考试时间、回复安排、学校／公开试题安排及禁谈规则，并纠正本站仍残留的“可由学校额外报名”表述。这是新核验文件的补充，不宣称文件于当天发布。1 月 30 日伦敦现场赛与取消 discretionary entries 已于此前记录，不当作本轮新政策；中国合作赛区日期冲突仍保留。", "22 November 2026: the current UKMT page and its linked November 2026 FAQ, version 1.0, support the added invitation scope and expected issue date, specific London venue and exam time, reply arrangements, school/public paper schedule and embargo. This site also corrects its residual suggestion of discretionary school entry. This adds newly verified documentary detail, not a claim that the FAQ was published that day. The 30 January London in-person final and removal of discretionary entries were already recorded, not new policies in this update; the China-partner date conflict remains."),
         ],
       },
     ],
-    sourceIds: ["ukmt-bmo2", "ukmt-bmo-national-final-faq-2027", "ukmt-bmo2-awards", "ukmt-calendar-2026-27", "ukmt-overseas-handbook", "ukmt-china-partnership", "ukmt-account-registration", "ukmt-competitions-handbook", "ukmt-competition-papers", "aseeder-bmo-china", "bmos-bmo-archive", "bmos-eligibility"],
+    sourceIds: ["ukmt-bmo2", "ukmt-bmo1-awards", "ukmt-bmo-national-final-faq-2027", "ukmt-bmo2-awards", "ukmt-calendar-2026-27", "ukmt-overseas-handbook", "ukmt-china-partnership", "ukmt-account-registration", "ukmt-competitions-handbook", "ukmt-competition-papers", "aseeder-bmo-china", "bmos-bmo-archive", "bmos-eligibility"],
     relatedIds: ["bmo1", "smc", "senior-kangaroo"],
     searchTerms: ["BMO2", "British Mathematical Olympiad", "proof", "Merit", "Distinction", "英国奥赛"],
   },
@@ -4167,6 +4225,17 @@ const seniorKangarooThresholds = expandThresholds("senior-kangaroo", ["ukmt-kang
 ]);
 
 const bmo1Thresholds = expandThresholds("bmo1", ["ukmt-bmo1-awards", "bmos-bmo-archive"], [
+  {
+    year: "2026",
+    sitting: "UKMT published cutoffs",
+    sourceIds: ["ukmt-bmo1-awards"],
+    status: "confirmed",
+    note: t("2026 BMO1 原始分。按英国年级分组的 BMO2 分数仅用于 2027 英国总决赛邀请；以当届资格和学校收到的正式邀请为准，不套用到中国合作赛区。", "Raw 2026 BMO1 marks. BMO2 cutoffs by UK year group apply to 2027 UK final invitations only, subject to current eligibility and the formal invitation through the school, not the China-partner route."),
+    metrics: [
+      metric("Merit", "Merit cutoff", "11", "60"), metric("Distinction", "Distinction cutoff", "24", "60"), metric("Bronze medal", "Bronze medal cutoff", "35", "60"), metric("Silver medal", "Silver medal cutoff", "40", "60"), metric("Gold medal", "Gold medal cutoff", "46", "60"),
+      metric("BMO2 Year 13", "BMO2 Year 13 cutoff", "35", "60"), metric("BMO2 Year 12", "BMO2 Year 12 cutoff", "35", "60"), metric("BMO2 Year 11", "BMO2 Year 11 cutoff", "32", "60"), metric("BMO2 Year 10 及以下", "BMO2 Year 10 and below cutoff", "32", "60"),
+    ],
+  },
   { year: "2026", sitting: "SMC qualification", status: "confirmed", sourceIds: ["ukmt-smc-awards"], metrics: [metric("SMC→BMO1 资格线", "SMC-to-BMO1 qualification cutoff", "101", "125", t("SMC 成绩，非 BMO1 试卷分数；仍须符合自动晋级资格，中国路径单独核对。", "An SMC score, not a BMO1 paper score; automatic-entry eligibility still applies and the China route is checked separately."))] },
   {
     year: "2026",
